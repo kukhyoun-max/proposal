@@ -1357,6 +1357,11 @@
   .sv-miss-n{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .sv-miss-n span{padding:5px 12px;border-radius:999px;border:1px dashed var(--line-input);font-size:14px;font-weight:700;color:var(--ink)}
   .sv-miss.done{padding:10px 14px}
+  .sv-ans{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+  .sv-ans-l{flex:0 0 auto;min-width:64px;font-size:13.5px;font-weight:800;color:var(--ink)}
+  .sv-ans-n{padding:4px 11px;border-radius:999px;border:1px solid var(--line-input);font-size:14px;font-weight:700;color:var(--ink)}
+  .sv-ans.no .sv-ans-n{font-weight:500;color:var(--ink-soft);text-decoration:line-through}
+  .sv-ans-0{font-size:13px;color:var(--ink-faint)}
   .sv-chip[aria-pressed="true"]{background:var(--point);border-color:var(--point);color:#000}
   .sv-chip[aria-pressed="true"]::before{content:"✓ ";color:#fff}
   .sv-chip:focus-visible{outline:3px solid var(--purple-line);outline-offset:2px}
@@ -5629,7 +5634,9 @@ function svaMsgSet(id, msg, err){ svaResMsg[id] = msg ? [msg, !!err] : null; sva
 function svaResBody(it){
   const rows = it.dates.map(d => {
     const yn = d.yesNames || [], nn = d.noNames || [];
-    const who = `<span class="sv-who">가능 ${yn.length ? yn.map(abEsc).join(', ') : '-'}${nn.length ? ` · 불가 ${nn.map(abEsc).join(', ')}` : ''}</span>`;
+    // 2026-12-02 담당자 「누가 어떻게 투표를 했는지 보여줘야지」: 작은 회색 한 줄 → 가능·불가를 줄마다 이름 칩으로
+    const line = (cls, label, a) => `<div class="sv-ans ${cls}"><span class="sv-ans-l">${label} ${a.length}명</span>${a.length ? a.map(n => `<span class="sv-ans-n">${abEsc(n)}</span>`).join('') : '<span class="sv-ans-0">없음</span>'}</div>`;
+    const who = line('yes', '가능', yn) + line('no', '불가', nn);
     return `<li class="sv-row"><div class="sv-day"><b>${esc(d.label)}</b><span class="sv-need${d.yes >= d.need ? ' ok' : ''}">${esc(d.need)}명 필요 · 가능 ${esc(d.yes)}명</span>`
       + `<span class="sv-d">${esc(d.detail)}</span>${who}${svChips(it, d)}</div></li>`;
   }).join('');

@@ -1351,6 +1351,8 @@
   .sv-chip.yes{color:var(--ink)}
   .sv-chip.yes::before{content:"● ";color:#6A6A6A}
   .sv-chip.none{border-style:dashed;color:var(--ink-faint)}
+  .sv-chip.no{text-decoration:line-through;color:var(--ink-faint)}
+  .sv-chip.no[aria-pressed="true"]{text-decoration:none}
   .sv-miss{margin-top:12px;padding:12px 14px;border:1px solid var(--line-input);border-radius:12px}
   .sv-miss-t{margin:0;font-size:14.5px;font-weight:800;color:var(--ink)}
   .sv-miss-t small{margin-left:6px;font-size:12.5px;font-weight:500;color:var(--ink-soft)}
@@ -2397,6 +2399,8 @@
   :root[data-theme="dark"] .btn-approve:active, :root[data-theme="dark"] .save-edit-btn:active, :root[data-theme="dark"] .cta.active:active, :root[data-theme="dark"] .submit-main:active, :root[data-theme="dark"] .modal-ok:active, :root[data-theme="dark"] .mt-save:active, :root[data-theme="dark"] .sv-save:active, :root[data-theme="dark"] .evm-ok:active, :root[data-theme="dark"] .tt-go:active, :root[data-theme="dark"] .ab-act.main:active, :root[data-theme="dark"] .mc-card button.mc-main:active{background:#444444}
   /* 지원 조사 미응답 (2026-11-24): 어두운 화면 칩 점선 유지 */
   :root[data-theme="dark"] .sv-chip.none{border-style:dashed;color:var(--ink-faint)}
+  :root[data-theme="dark"] .sv-chip.no{color:var(--ink-faint)}
+  :root[data-theme="dark"] .sv-chip.no[aria-pressed="true"]{color:#000}
   /* 팀콘 기획서 회차 표(2026-11-25) */
   .tp-box summary{position:relative; padding-right:26px;}
   .tp-box summary::after{content:""; position:absolute; right:4px; top:50%; width:8px; height:8px; border:solid var(--ink-soft); border-width:0 1.75px 1.75px 0; transform:translateY(-70%) rotate(45deg);}
@@ -5647,7 +5651,7 @@ function svaResBody(it){
     ? `<div class="sv-miss"><p class="sv-miss-t">아직 응답 안 한 사람 ${ms.length}명 <small>응답 ${esc(it.answered)}/${esc(it.total)}명</small></p><div class="sv-miss-n">${ms.map(n => `<span>${abEsc(n)}</span>`).join('')}</div></div>`
     : `<div class="sv-miss done"><p class="sv-miss-t">모두 응답했어요 <small>응답 ${esc(it.answered)}/${esc(it.total)}명</small></p></div>`;
   return miss + `<ul class="sv-list">${rows}</ul><div class="sv-foot">`
-    + `<p class="sv-msg">이름을 눌러 날짜마다 갈 사람을 고른 뒤 「확정 저장」을 누르세요. ● = 가능이라고 답한 사람 · 점선 = 아직 응답 안 한 사람 · 확정 ${nDone}/${it.dates.length}일</p>`
+    + `<p class="sv-msg">이름을 눌러 날짜마다 갈 사람을 고른 뒤 「확정 저장」을 누르세요. ● = 가능이라고 답한 사람 · 점선 = 아직 응답 안 한 사람 · 줄 그은 이름 = 불가라고 답한 사람 · 확정 ${nDone}/${it.dates.length}일</p>`
     + `<div class="sv-btns"><button type="button" class="sv-save" data-cfsave="${esc(it.id)}" ${svCfDirty[it.id] ? '' : 'disabled'}>${svCfDirty[it.id] ? '확정 저장' : '확정 저장됨'}</button>`
     + `<button type="button" class="sv-save alt" data-cfxl="${esc(it.id)}" ${nDone && !svCfDirty[it.id] ? '' : 'disabled'}>홍보실 엑셀 받기</button></div>`
     + `<p class="sv-msg">「홍보실 엑셀 받기」: 홍보실 협조 엑셀 파일을 고르면 J열(홍보대사 협조 인원)에 확정한 이름을 넣은 새 파일을 내려받아요. 파일은 이 휴대폰·PC 안에서만 고치고 어디에도 올리지 않아요.</p>`
@@ -5655,12 +5659,13 @@ function svaResBody(it){
 }
 // 관리자 확정 칩: 대상(모델팀) 전원, 가능이라고 답한 사람 먼저
 function svChips(it, d){
-  const cf = (svCf[it.id] || {})[d.date] || [], yes = d.yesNames || [], miss = it.missing || [];
+  const cf = (svCf[it.id] || {})[d.date] || [], yes = d.yesNames || [], no = d.noNames || [], miss = it.missing || [];
   const names = (it.targets || []).slice();
   cf.forEach(n => { if(!names.includes(n)) names.push(n); });
-  names.sort((a, b) => (yes.includes(b) - yes.includes(a)) || a.localeCompare(b, 'ko'));
-  return `<span class="sv-who">확정<span class="sv-cf-n">${cf.length}/${esc(d.need)}명</span></span><div class="sv-chips" role="group" aria-label="${esc(d.label)} 확정 인원">`
-    + names.map(n => `<button type="button" class="sv-chip${yes.includes(n) ? ' yes' : ''}${miss.includes(n) ? ' none' : ''}" data-cfid="${esc(it.id)}" data-cfd="${esc(d.date)}" data-cfn="${esc(n)}" aria-pressed="${cf.includes(n)}">${abEsc(n)}</button>`).join('') + '</div>';
+  names.sort((a, b) => (yes.includes(b) - yes.includes(a)) || (no.includes(a) - no.includes(b)) || a.localeCompare(b, 'ko')); // 가능 → 아직 응답 안 함 → 불가
+  // 2026-12-02 담당자 「불가인데 어떻게 확정에 있지?」: 이 줄은 확정된 사람이 아니라 고르는 칩 → 이름표를 바꾸고 불가는 줄 그음(그래도 누를 수는 있음)
+  return `<span class="sv-who">갈 사람 고르기<span class="sv-cf-n">확정 ${cf.length}/${esc(d.need)}명</span></span><div class="sv-chips" role="group" aria-label="${esc(d.label)} 확정 인원">`
+    + names.map(n => `<button type="button" class="sv-chip${yes.includes(n) ? ' yes' : ''}${no.includes(n) ? ' no' : ''}${miss.includes(n) ? ' none' : ''}" data-cfid="${esc(it.id)}" data-cfd="${esc(d.date)}" data-cfn="${esc(n)}" aria-pressed="${cf.includes(n)}">${abEsc(n)}</button>`).join('') + '</div>';
 }
 /* ── 행사 탭 「지원 조사」: 상단 게시·수정·내리기 (2026-11-21 담당자 「행사 탭에서 상단 게시 버튼(노출 대상 설정도 가능하게) 누르면 지금처럼 상단에 노출」)
  * 서버 Support.gs svPost(만들기·고치기)·svOff(내리기·다시 올리기), 전체 관리자 계정만. 목록은 svList(관리자는 내린·끝난 조사도 받음) */

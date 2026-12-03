@@ -2990,6 +2990,8 @@
       <button type="button" class="mt-quick" id="svaAddDate" style="margin-top:6px;">+ 날짜 추가</button>
       <label for="svaUntilD">응답 마감</label>
       <div class="sva-due"><input type="date" id="svaUntilD" aria-label="마감 날짜"><input type="time" id="svaUntilT" value="11:00" aria-label="마감 시각"></div>
+      <label for="svaPen">기한 내 응답 안 하면 감점 <small style="font-weight:400; color:var(--ink-faint);">0 = 감점 없음 · 안내 끝에 문구가 붙어 홍보대사에게 보여요</small></label>
+      <div style="display:flex; align-items:center; gap:6px; font-size:13px;"><input type="number" id="svaPen" min="0" max="20" step="0.5" value="2.5" style="width:90px;">점</div>
       <label style="display:flex; align-items:center;">노출 대상 <span id="svaTgCount" style="margin-left:4px;"></span></label>
       <div class="sc-seg" id="svaAud" role="group" aria-label="노출 대상" style="margin:4px 0 0;"><button type="button" data-a="모델팀">모델팀</button><button type="button" data-a="전체">전체</button><button type="button" data-a="직접">직접 고르기</button></div>
       <div class="ev-chips" id="svaChips" style="margin-top:8px;"></div>
@@ -5647,8 +5649,12 @@ function svaResBody(it){
   const cf = svCf[it.id] || {}, nDone = it.dates.filter(d => (cf[d.date] || []).length).length, m = svaResMsg[it.id];
   // 2026-11-24 담당자 「투표를 안 한 사람이 누구인지 파악하기 쉽게」: 미응답자를 목록 위에 크게, 확정 칩은 점선
   const ms = it.missing || [];
+  // 2026-12-03 담당자 「기한 내 투표 불참 시, 감점 부여」: 마감이 지나면 미응답자를 요청사항 감점(제출체크)으로 넘기는 버튼
+  const penDone = svPenTask(it), penPt = svPenOf(it.note);
+  const pen = it.open || it.off || !ms.length ? '' : `<div class="sv-btns" style="margin-top:10px;"><button type="button" class="sv-save alt" data-svapen="${esc(it.id)}">${penDone ? '넣은 감점 열어 보기' : `미응답 ${ms.length}명 감점 넣기`}</button></div>`
+    + (penDone ? '' : `<p class="sv-msg">${penPt ? `안내한 감점 ${esc(penPt)}점 · ` : '이 조사는 감점 안내 없이 게시했어요 · '}누르면 감점 입력 창이 열리고, 「등록」을 눌러야 들어가요.</p>`);
   const miss = ms.length
-    ? `<div class="sv-miss"><p class="sv-miss-t">아직 응답 안 한 사람 ${ms.length}명 <small>응답 ${esc(it.answered)}/${esc(it.total)}명</small></p><div class="sv-miss-n">${ms.map(n => `<span>${abEsc(n)}</span>`).join('')}</div></div>`
+    ? `<div class="sv-miss"><p class="sv-miss-t">${it.open ? '아직 응답 안 한 사람' : '기한 안에 응답 안 한 사람'} ${ms.length}명 <small>응답 ${esc(it.answered)}/${esc(it.total)}명</small></p><div class="sv-miss-n">${ms.map(n => `<span>${abEsc(n)}</span>`).join('')}</div>${pen}</div>`
     : `<div class="sv-miss done"><p class="sv-miss-t">모두 응답했어요 <small>응답 ${esc(it.answered)}/${esc(it.total)}명</small></p></div>`;
   return miss + `<ul class="sv-list">${rows}</ul><div class="sv-foot">`
     + `<p class="sv-msg">이름을 눌러 날짜마다 갈 사람을 고른 뒤 「확정 저장」을 누르세요. ● = 가능이라고 답한 사람 · 점선 = 아직 응답 안 한 사람 · 줄 그은 이름 = 불가라고 답한 사람 · 확정 ${nDone}/${it.dates.length}일</p>`
@@ -5656,6 +5662,30 @@ function svaResBody(it){
     + `<button type="button" class="sv-save alt" data-cfxl="${esc(it.id)}" ${nDone && !svCfDirty[it.id] ? '' : 'disabled'}>홍보실 엑셀 받기</button></div>`
     + `<p class="sv-msg">「홍보실 엑셀 받기」: 홍보실 협조 엑셀 파일을 고르면 J열(홍보대사 협조 인원)에 확정한 이름을 넣은 새 파일을 내려받아요. 파일은 이 휴대폰·PC 안에서만 고치고 어디에도 올리지 않아요.</p>`
     + (m ? `<p class="sv-msg${m[1] ? ' err' : ''}" role="status">${esc(m[0])}</p>` : '') + '</div>';
+}
+/* 기한 내 미응답 감점 (2026-12-03 담당자 「기한 내 투표 불참 시, 감점 부여」). 서버 변경 없음:
+ * 게시할 때 감점 점수를 안내(note) 끝에 문구로 붙여 홍보대사에게 알리고, 마감 뒤 관리자가 버튼을 누르면
+ * 요청사항(제출체크, taskSave) 입력 창을 응답자 = 제출 · 미응답자 = 미제출로 채워서 연다. 저장은 관리자가 「등록」을 눌러야 됨 */
+const SV_PEN_RE = /(?:\s*·\s*)?기한 내 미응답 시 감점 (\d+(?:\.\d+)?)점/;
+function svPenOf(note){ const m = String(note || '').match(SV_PEN_RE); return m ? Number(m[1]) : 0; }
+const svPenTitle = it => '[지원 조사 응답] ' + it.title;
+function svPenTask(it){ const d = String(it.until).slice(0, 10), t = svPenTitle(it); return (typeof tkTasks !== 'undefined' ? tkTasks : []).find(x => x.date === d && x.title === t) || null; }
+function svaPen(id){
+  const it = svaFind(id); if(!it) return;
+  const old = svPenTask(it);
+  evSetKind('요청사항');
+  if(old){ tkOpen(old); return; }
+  tkOpen(null);
+  const ms = it.missing || [];
+  tkTg = new Set(it.targets || []);
+  tkState = {}; (it.targets || []).forEach(n => { tkState[n] = ms.includes(n) ? '미제출' : '제출'; });
+  document.getElementById('tkDate').value = String(it.until).slice(0, 10);
+  document.getElementById('tkTitle').value = svPenTitle(it);
+  document.getElementById('tkPtDone').value = 0;
+  document.getElementById('tkPtLate').value = 0;
+  document.getElementById('tkPtMiss').value = svPenOf(it.note) || 2.5;
+  document.getElementById('tkCheck').style.display = '';
+  tkRenderTargets(); tkRenderList();
 }
 // 관리자 확정 칩: 대상(모델팀) 전원, 가능이라고 답한 사람 먼저
 function svChips(it, d){
@@ -5715,6 +5745,7 @@ function svaRenderList(){
     const i = list.indexOf(n); if(i >= 0) list.splice(i, 1); else list.push(n);
     svCfDirty[id] = true; svaResMsg[id] = null; svaRenderList();
   });
+  el.querySelectorAll('[data-svapen]').forEach(b => b.onclick = () => svaPen(b.dataset.svapen));
   el.querySelectorAll('[data-cfsave]').forEach(b => b.onclick = () => svCfSave(b.dataset.cfsave));
   el.querySelectorAll('[data-cfxl]').forEach(b => b.onclick = () => svExcelPick(b.dataset.cfxl));
   el.querySelectorAll('[data-svalink]').forEach(b => b.onclick = async () => {
@@ -5755,7 +5786,8 @@ function svaOpen(it){
   document.getElementById('svaEditNote').style.display = it ? '' : 'none';
   document.getElementById('svaTitle').value = it ? it.title : '';
   document.getElementById('svaPlace').value = it ? (it.place || '') : '';
-  document.getElementById('svaNote').value = it ? (it.note || '') : '';
+  document.getElementById('svaNote').value = it ? String(it.note || '').replace(SV_PEN_RE, '').trim() : '';
+  document.getElementById('svaPen').value = it ? svPenOf(it.note) : 2.5; // 예전 조사(문구 없음)는 0 = 감점 없음 그대로
   const [ud, ut] = it ? String(it.until).split(' ') : ['', '11:00'];
   document.getElementById('svaUntilD').value = ud || '';
   document.getElementById('svaUntilT').value = ut || '23:59';
@@ -5781,7 +5813,12 @@ function svaCollect(){
   const s = { title: v('svaTitle'), place: v('svaPlace'), note: v('svaNote'), until: v('svaUntilD') + ' ' + (v('svaUntilT') || '23:59'), aud: svaAud, names: svaAud === '직접' ? [...svaNames] : [], dates };
   if(svaEditing) s.id = svaEditing.id;
   const days = dates.map(d => d.date);
+  const pen = Number(v('svaPen')) || 0;
+  s.note = s.note.replace(SV_PEN_RE, '').trim();
+  if(pen > 0) s.note = (s.note ? s.note + ' · ' : '') + `기한 내 미응답 시 감점 ${pen}점`;
   const err = !s.title ? '제목을 넣어 주세요.'
+    : pen < 0 || pen > 20 ? '감점은 0~20점으로 넣어 주세요.'
+    : s.note.length > 120 ? '안내가 너무 길어요. 감점 문구까지 120자 안으로 줄여 주세요.'
     : !dates.length ? '날짜를 하나 이상 넣어 주세요.'
     : new Set(days).size !== days.length ? '같은 날짜가 두 번 들어 있어요.'
     : dates.some(d => d.need < 1 || d.need > 20) ? '필요 인원은 1~20명으로 넣어 주세요.'

@@ -669,6 +669,9 @@
   .pc-name small{display:block; font-size:11px; font-weight:700; margin-top:2px; color:var(--ink-faint);}
   .pc-name small.neg{color:#646464;}
   .pc-name small:empty{display:none} /* 2026-11-19 「콘텐츠 입력 전」 문구 뺌 */
+  .pc-name-link{color:inherit; text-decoration:underline; text-decoration-color:var(--ink-faint); text-decoration-thickness:1px; text-underline-offset:4px;} /* 누르면 갠콘 폴더 (2026-12-08) */
+  .pc-name-link:hover{text-decoration-color:currentColor;}
+  .pc-name-link:focus-visible{outline:2px solid var(--purple); outline-offset:2px; border-radius:4px;}
   .pc-lines{flex:1; display:flex; flex-direction:column; gap:6px;}
   .pc-line{display:flex; align-items:center; gap:8px;}
   .pc-lab{width:38px; flex:0 0 38px; font-size:11.5px; color:var(--ink-soft); font-weight:500;}
@@ -7470,16 +7473,17 @@ function pcRenderWeeks(){
 }
 
 // 이름을 누르면 그 회차 갠콘 기획이 펼쳐짐 (2026-11-06). 못 읽어도 제출 체크 화면은 그대로
-// 갠콘 [제출 완료] 회차 폴더 → 이름 옆 「제출 폴더」 버튼 (2026-11-09, 서버가 매시간 확인한 폴더 ID)
-let pcPlans = {}, pcPlanOpen = new Set(), pcDone = {};
+// 이름을 누르면 그 사람 갠콘 폴더로 (2026-12-08 담당자): 그 회차 「[M월 N주차]」 폴더가 있으면 그것, 없으면 본인 폴더. 11-09 「제출 폴더」 버튼은 서버가 ID를 안 보내 안 떴던 것이라 이것으로 바꿈
+let pcPlans = {}, pcPlanOpen = new Set(), pcFolder = {};
 async function pcLoadPlans(week){
   try{
     const r = await attendJsonpRaw({ action:'pcPlanList', week, tk: adminToken() });
     if(pcLoadedWeek !== week || !r || !r.ok) return;
     pcPlans = {};
     (r.rows || []).forEach(x => { pcPlans[x.name] = x; });
-    pcDone = {};
-    Object.entries(r.done || {}).forEach(([n, id]) => { if(/^[\w-]{10,}$/.test(String(id))) pcDone[n] = String(id); });
+    pcFolder = {};
+    const okId = id => /^[\w-]{10,}$/.test(String(id || ''));
+    Object.entries(r.folders || {}).forEach(([n, f]) => { if(f && okId(f.w)) pcFolder[n] = { id: String(f.w), week: true }; else if(f && okId(f.p)) pcFolder[n] = { id: String(f.p) }; });
     pcRenderList();
   }catch(e){}
 }
@@ -7514,9 +7518,10 @@ function pcRenderList(){
     const planUrl = plan ? safeUrl(plan.link) : '';
     const planBox = open ? `<div class="pc-plan"><div class="pc-plan-box"><div class="pc-plan-title">${esc(plan.title)}</div>${planUrl ? `<a class="pc-plan-link" href="${esc(planUrl)}" target="_blank" rel="noopener">참고 릴스<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : '<span class="pc-plan-none">참고 릴스 없음</span>'}</div></div>` : '';
     const planMore = plan ? `<button type="button" class="pc-plan-more" data-plan="${esc(n)}" aria-expanded="${open ? 'true' : 'false'}">기획<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : '';
-    const folderBtn = pcDone[n] ? `<a class="pc-plan-more pc-folder" href="https://drive.google.com/drive/folders/${encodeURIComponent(pcDone[n])}" target="_blank" rel="noopener" title="갠콘 제출 폴더 열기">제출 폴더<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : '';
+    const fd = pcFolder[n];
+    const nameTxt = fd ? `<a class="pc-name-link" href="https://drive.google.com/drive/folders/${encodeURIComponent(fd.id)}" target="_blank" rel="noopener" title="${esc(n)} ${fd.week ? '이 회차 갠콘 폴더' : '갠콘 폴더'} 열기">${n}</a>` : n;
     return `<div class="pc-row${open ? ' open' : ''}">
-      <div class="pc-name">${hbi(n)}${n}${nb(n)}${pcExtra.has(n) ? `<button class="pc-x" data-x="${n}" title="빼기">✕</button>` : ''}<small class="${pts<0?'neg':''}">${!s.plan ? '' : (pts<0 ? pts+'점' : (s.content ? '정상' : ''))}</small>${planMore || folderBtn ? `<span class="pc-btns">${planMore}${folderBtn}</span>` : ''}</div>
+      <div class="pc-name">${hbi(n)}${nameTxt}${nb(n)}${pcExtra.has(n) ? `<button class="pc-x" data-x="${n}" title="빼기">✕</button>` : ''}<small class="${pts<0?'neg':''}">${!s.plan ? '' : (pts<0 ? pts+'점' : (s.content ? '정상' : ''))}</small>${planMore ? `<span class="pc-btns">${planMore}</span>` : ''}</div>
       <div class="pc-lines">
         <div class="pc-line"><span class="pc-lab">기획서</span>${seg('plan')}</div>
         <div class="pc-line"><span class="pc-lab">콘텐츠</span>${seg('content')}</div>
@@ -7563,7 +7568,7 @@ async function pcLoad(){
   pcDirty = false; pcLoadedWeek = pcWeek;
   document.getElementById('pcStatus').textContent = '';
   pcState = {}; pcExtra = new Set(); pcCancelled = false;
-  pcPlans = {}; pcPlanOpen = new Set(); pcDone = {}; pcLoadPlans(pcWeek);
+  pcPlans = {}; pcPlanOpen = new Set(); pcFolder = {}; pcLoadPlans(pcWeek);
   const week = pcWeek, params = { action:'personalList', week };
   const apply = (res, fresh) => {
     if(pcLoadedWeek !== week) return;

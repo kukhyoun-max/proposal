@@ -900,6 +900,12 @@
   .tt-range span{color:var(--ink-faint); font-weight:700;}
   .tt-range[hidden]{display:none;}
   .tt-label{font-size:13px; font-weight:800; color:var(--ink); margin:0 0 6px;}
+  .tt-label small{font-size:12px; font-weight:600; color:var(--ink-faint); margin-left:4px;}
+  /* 사람 고르기 (2026-12-09 담당자 「누굴 선택해도 다른 사람 버튼은 남아 있어야」·「이름 버튼은 시간 입력칸보다 위」): 요일 아래 고정, 고른 사람만 표시 */
+  .tt-people{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px;}
+  .tt-people button{min-height:40px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink-soft); cursor:pointer;}
+  .tt-people button.on{border-color:var(--ink); background:var(--ink); color:#fff;}
+  .tt-people button:focus-visible{outline:2px solid var(--purple); outline-offset:2px;}
   .tt-days button.we b{color:#6D6D6D;}
   .tt-days button.on.we b{color:#fff;}
   .tt-sv{margin:10px 0 0; font-size:13px; line-height:1.55; color:var(--ink-soft);}
@@ -989,7 +995,6 @@
   .tg-week .tg-nm{white-space:normal; word-break:keep-all; line-height:1.25;}
   .tg-nm small{display:block; margin-top:2px; font-size:12px; font-weight:600; letter-spacing:-.5px; color:var(--ink-faint);}
   .tg-nm.today small{color:var(--ink-soft);}
-  .tg-back{margin:0 0 8px; padding:6px 10px; min-height:32px; border:1.5px solid var(--line); border-radius:8px; background:transparent; font:inherit; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer;}
   .tg-band{position:absolute; left:0; right:0; background:rgba(242,206,0,.22); border-top:2px solid var(--point); border-bottom:2px solid var(--point); pointer-events:none; z-index:2;}
   .tt-foot{font-size:12px; color:var(--ink-faint); margin:12px 0 0; line-height:1.6;}
   .tt-foot a{color:var(--purple);}
@@ -1990,6 +1995,8 @@
 :root[data-theme="dark"] .tt-range select{border:1.5px solid var(--line-input);color:var(--ink);background:#202020}
 :root[data-theme="dark"] .tt-range span{color:var(--ink-faint)}
 :root[data-theme="dark"] .tt-label{color:var(--ink)}
+:root[data-theme="dark"] .tt-people button{border:1.5px solid var(--line);background:#202020;color:var(--ink-soft)}
+:root[data-theme="dark"] .tt-people button.on{border-color:var(--ink);background:var(--ink);color:#161616}
 :root[data-theme="dark"] .tt-days button.we b{color:#C3C3C3}
 :root[data-theme="dark"] .tt-days button.on.we b{color:#fff}
 :root[data-theme="dark"] .tt-sv{color:var(--ink-soft)}
@@ -2939,6 +2946,8 @@
   <div class="content" style="padding-top:0;">
     <p class="tt-label">요일</p>
     <div class="tt-days" id="ttDays" role="group" aria-label="요일"></div>
+    <p class="tt-label">사람 <small>누르면 그 사람 주간 시간표</small></p>
+    <div class="tt-people" id="ttPeople" role="group" aria-label="사람"></div>
     <p class="tt-label">시간 직접 입력</p>
     <div class="tt-range" id="ttRange">
       <select id="ttFrom" aria-label="시작"></select><span>~</span><select id="ttTo" aria-label="끝"></select>
@@ -7849,8 +7858,8 @@ function ttInit(){
   document.getElementById('ttDays').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if(!b) return; TT.day = b.dataset.d; ttRender(); });
   document.getElementById('ttPresets').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if(!b) return; const p = TT_PRESETS[Number(b.dataset.p)]; TT.from = p[1]; TT.to = p[2]; ttRender(); });
   document.getElementById('ttGo').addEventListener('click', ttSearch);
+  document.getElementById('ttPeople').addEventListener('click', e => { const b = e.target.closest('button[data-pp]'); if(!b) return; TT.person = b.dataset.pp === TT.person ? '' : b.dataset.pp; ttRender(); ttGridFocus('nearest'); });
   document.getElementById('ttOut').addEventListener('click', e => {
-    const back = e.target.closest('.tg-back'); if(back){ TT.person = ''; ttRender(); ttGridFocus(); return; }
     const p = e.target.closest('[data-p]'); if(p){ TT.person = p.dataset.p; ttRender(); ttGridFocus(); return; }
     const c = e.target.closest('.tg-cols'); if(!c) return;
     if(c.dataset.week){ const col = e.target.closest('.tg-col'); if(!col) return; TT.day = col.dataset.d; TT.person = ''; } const h = Math.floor(TT_S/60 + (e.clientY - c.getBoundingClientRect().top) / (TT_ROW*2)); if(h < TT_S/60 || h >= TT_E/60) return; TT.from = ttStr(h*60); TT.to = ttStr(Math.min(h*60+60, TT_E)); ttSearch(); });
@@ -7883,6 +7892,8 @@ function ttControls(){
   document.getElementById('ttDays').innerHTML = TT_WD.map((d, i) => `<button type="button" data-d="${d}" class="${d === TT.day ? 'on' : ''}${i >= 5 ? ' we' : ''}" aria-pressed="${d === TT.day}"><b>${d}</b><small>${ttNextDate(i)}</small></button>`).join('');
   document.getElementById('ttPresets').innerHTML = TT_PRESETS.map((p, i) => `<button type="button" data-p="${i}" class="${p[1] === TT.from && p[2] === TT.to ? 'on' : ''}">${p[0]}</button>`).join('');
   document.getElementById('ttFrom').value = TT.from; document.getElementById('ttTo').value = TT.to;
+  const D = TT.data, ppl = D ? (D.people || []).map(p => p.name).concat((D.missing || []).filter(n => !(D.people || []).some(p => p.name === n))) : [];
+  document.getElementById('ttPeople').innerHTML = !D ? '' : [['', '전체']].concat(ppl.map(n => [n, n])).map(([v, t]) => `<button type="button" data-pp="${esc(v)}" class="${v === (TT.person || '') ? 'on' : ''}" aria-pressed="${v === (TT.person || '')}">${esc(t)}</button>`).join('');
 }
 function ttRender(){
   ttControls();
@@ -7972,11 +7983,11 @@ function ttWeek(name, a, b){
   });
   const band = `<div class="tg-band" style="top:${y(a)}px; height:${y(b) - y(a)}px"></div>`;
   const note = !p ? '수업 시간표가 시트에 없어요. ' : items.some(x => x.q) ? '빗금 칸은 시간표 사진에서 확인이 필요한 칸이에요. ' : '';
-  return `<div class="tt-grid tg-week" id="ttGridBox"><div class="tg-top"><button type="button" class="tg-back">← ${TT.day}요일 전체 보기</button><h4>${esc(name)} 주간 시간표</h4><p>${note}회색은 수업, 노란 띠는 고른 시간이에요. 칸을 누르면 그 요일 1시간으로 찾아요.${sv ? ' 요일 아래는 설문에서 촬영할 수 있다고 한 때(✕ = 없음)예요.' : ' 설문 응답은 없어요.'}</p></div>`
+  return `<div class="tt-grid tg-week" id="ttGridBox"><div class="tg-top"><h4>${esc(name)} 주간 시간표</h4><p>${note}회색은 수업, 노란 띠는 고른 시간이에요. 칸을 누르면 그 요일 1시간으로 찾아요.${sv ? ' 요일 아래는 설문에서 촬영할 수 있다고 한 때(✕ = 없음)예요.' : ' 설문 응답은 없어요.'}</p></div>`
     + `<div class="tg-scroll"><div class="tg-in" style="--n:${days.length}"><div class="tg-head">${hd}</div>`
     + `<div class="tg-body" style="height:${H}px"><div class="tg-time">${tc}</div><div class="tg-cols" data-week="1">${cols}${band}</div></div></div></div></div>`;
 }
-function ttGridFocus(){ const g = document.querySelector('#ttOut .tt-grid'); if(g) g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' }); }
+function ttGridFocus(block){ const g = document.querySelector('#ttOut .tt-grid'); if(g) g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: block || 'start' }); }
 document.getElementById('btnTtBack').addEventListener('click', ()=>{ showView('form'); });
 
 /* ───────── 팀콘 불참 확인 / 면제 ───────── */

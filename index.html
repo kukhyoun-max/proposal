@@ -566,7 +566,9 @@
   .pc-btns{display:flex; flex-wrap:wrap; column-gap:10px;}
   /* 펼치지 않아도 기획·피드백 상태가 보이게 (2026-12-24 담당자 「누가 뭘 쓰고 어떤 피드백이 나왔는지 관리자 탭에서」) */
   #personalView .pc-plan-more.wait{color:#D93D3D;} :root[data-theme="dark"] #personalView .pc-plan-more.wait{color:#FF7A7A;}
-  .pc-allbar{display:flex; justify-content:flex-end; margin:0 0 8px;}
+  .pc-allbar{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:0 0 10px;}
+  .pc-who{margin:0; font-size:13px; line-height:1.5; color:var(--ink-soft);} .pc-who b{color:var(--ink); font-size:14px;}
+  .pc-allbar .miss-btn{flex:none;}
   a.pc-plan-more{text-decoration:none;}
   .pc-plan-more[aria-expanded="true"] svg{transform:rotate(180deg);}
   .pc-plan-more:focus-visible{outline:2px solid var(--purple); outline-offset:2px; border-radius:4px;}
@@ -3067,8 +3069,8 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
     <button class="reset-link" id="btnPersonalBack">← 돌아가기</button>
   </div>
   <div class="content" style="padding-top:0;">
-    <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">매주 수요일(기획서 마감 16시)마다 칸이 생겨요. 앞으로 2회차는 「예정」 칸으로 보여서 쉬는 주를 미리 휴회로 둘 수 있어요. 기획서를 먼저 입력해 저장하고, 다음 주 월요일 콘텐츠 마감(자정) 뒤에 같은 칸을 눌러 콘텐츠를 이어서 입력하면 돼요.</p>
-    <button type="button" class="mc-open pp-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>갠콘 기획서 붙여넣기</button>
+    <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">매주 수요일(기획서 마감 16시)마다 칸이 생겨요. 앞으로 2회차는 「예정」 칸으로 보여서 쉬는 주를 미리 휴회로 둘 수 있어요. 홍보대사가 홈에서 기획을 내면 기획서 칸이 자동으로 「제출」(수요일 16시 뒤면 「지각」)이 돼요. 안 낸 사람만 직접 누르고 저장하세요.</p>
+    <!-- 갠콘 기획서 붙여넣기 버튼은 뺌: 홍보대사가 홈에서 직접 넣음 (2026-12-24 담당자 「붙여 넣기 기능은 이제 없잖아」). ppOpen 코드는 남겨 둠 -->
     <div id="pcMuse" hidden></div>
     <div class="mt-weeks" id="pcWeeks"></div>
     <div class="pc-head">
@@ -7903,11 +7905,23 @@ async function pcLoadPlans(week){
     // 홈에서 직접 넣은 기획(PcMine.gs, 2026-12-21)이 있으면 그것을 보여 줌
     Object.entries(r.self || {}).forEach(([n, v]) => { pcPlans[n] = Object.assign({ name:n, self:true }, v); });
     pcMuse(r);
+    Object.keys(pcPlans).forEach(n => pcPlanOpen.add(n));   // 처음부터 펼쳐 둠 (2026-12-24 「기획서 내용도 한눈에」)
+    pcAutoFill();
     pcFolder = {};
     const okId = id => /^[\w-]{10,}$/.test(String(id || ''));
     Object.entries(r.folders || {}).forEach(([n, f]) => { if(f && okId(f.w)) pcFolder[n] = { id: String(f.w), week: true }; else if(f && okId(f.p)) pcFolder[n] = { id: String(f.p) }; });
     pcRenderList();
   }catch(e){}
+}
+// 홈에서 낸 기획은 기획서 칸을 자동 「제출」·「지각」으로 (2026-12-24 담당자 「누가 냈는지 체크도 안됨」).
+// 서버도 같은 값을 「개인콘텐츠」 탭에 적음(PcMine.gs pmAutoPlan_). 여기서는 화면·저장 때 빠지지 않게 채우기만 하고, 담당자가 누른 값은 그대로 둠
+function pcAutoFill(){
+  if(pcCancelled) return;
+  Object.entries(pcPlans).forEach(([n, p]) => {
+    if(!p.self || !p.at) return;
+    const st = pcState[n] || (pcState[n] = {});
+    if(!st.plan) st.plan = String(p.at) > pcLoadedWeek + ' 16:00:00' ? '지각' : '제출';
+  });
 }
 // 뮤즈용 시트 단추: 전체 관리자만. 없으면 만들기, 있으면 열기 (2026-12-21)
 function pcMuse(r){
@@ -7945,7 +7959,8 @@ function pcRenderList(){
   const missN = pcNames().filter(isMiss).length;
   const list = pcOnlyMissing ? pcNames().filter(isMiss) : pcNames();
   el.innerHTML = `<div class="miss-bar"><button class="miss-btn ${pcOnlyMissing?'on':''}" id="pcMissBtn">${pcOnlyMissing ? '전체 보기' : '미입력만 보기 (' + missN + ')'}</button></div>`
-    + (Object.keys(pcPlans).length ? `<div class="pc-allbar"><button type="button" class="miss-btn" id="pcAllBtn">${list.some(n => pcPlans[n] && !pcPlanOpen.has(n)) ? '기획·피드백 모두 펼치기' : '모두 접기'}</button></div>` : '')
+    + (() => { const all = pcNames(), sent = all.filter(n => pcPlans[n]), not = all.filter(n => !pcPlans[n]);
+      return `<div class="pc-allbar"><p class="pc-who"><b>기획 낸 사람 ${sent.length}/${all.length}</b>${not.length ? '<br>안 낸 사람 · ' + not.map(esc).join(', ') : ' · 모두 냈어요'}</p>${sent.length ? `<button type="button" class="miss-btn" id="pcAllBtn">${list.some(n => pcPlans[n] && !pcPlanOpen.has(n)) ? '모두 펼치기' : '모두 접기'}</button>` : ''}</div>`; })()
     + (pcOnlyMissing && !list.length ? '<div class="miss-empty">모두 입력했어요</div>' : '') + list.map(n => {
     const s = pcState[n] || {};
     const pts = pcPts(s);
@@ -8013,6 +8028,7 @@ async function pcLoad(){
   const apply = (res, fresh) => {
     if(pcLoadedWeek !== week) return;
     if(!pcDirty){ pcState = {}; pcExtra = new Set(); (res.records || []).forEach(r => { pcState[r.name] = { plan:r.plan, content:r.content }; if(!PC_DEFAULT.includes(r.name)) pcExtra.add(r.name); }); }
+    pcCancelled = !!(res.cancelled || ((res.weeks || {})[week] && res.weeks[week].cancelled)); pcAutoFill();
     pcWeeksDone = res.weeks || {};
     pcCancelled = !!(res.cancelled || (pcWeeksDone[week] && pcWeeksDone[week].cancelled));
     pcRenderWeeks(); pcRenderList(); pcUpdateInfo();

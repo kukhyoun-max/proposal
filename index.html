@@ -5767,7 +5767,8 @@ function pmRender(){
     ${form ? `<form class="pm-f" id="pmForm" novalidate>
       <div><label for="pmTitle">제목</label><input id="pmTitle" type="text" maxlength="100" autocomplete="off" value="${esc(v.title)}"></div>
       <div><label for="pmBody">내용</label><textarea id="pmBody" maxlength="2000" placeholder="무엇을 어떻게 찍을지 적어 주세요">${esc(v.body)}</textarea></div>
-      <details class="pm-old lk" id="pmLinkBox"${v.link ? ' open' : ''}><summary>참고 링크 넣기</summary><input id="pmUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" aria-label="참고 링크" placeholder="https://" value="${esc(v.link)}"></details>
+      <!-- 참고 링크도 제목·내용처럼 늘 보이는 칸 (2026-12-24 담당자 「링크 넣는 곳도 탭으로 있어야함」) -->
+      <div id="pmLinkBox"><label for="pmUrl">참고 링크 <small style="font-weight:400">있으면</small></label><input id="pmUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://" value="${esc(v.link)}"></div>
       ${x && (x.fb || x.prev) ? `<details class="pm-old" open><summary>받은 피드백</summary><p class="pm-body">${esc(x.fb || x.prev)}</p></details>` : ''}
       <div class="pm-act" style="margin-top:0">${x ? '<button type="button" class="sv-save alt" id="pmCancel">취소</button>' : ''}<button type="submit" class="sv-save" id="pmSave">보내기</button></div></form>`
     : `${x.fb ? `<div class="pm-fb${pmNew(x) ? ' new' : ''}"><p class="pm-body">${esc(x.fb)}</p></div>` : `<p class="me-s" role="status">${d.fbErr ? '피드백을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '피드백이 오면 여기에 나와요.'}</p>`}
@@ -5788,7 +5789,7 @@ function pmRender(){
     f.oninput = () => { pmDraft[pmWeek] = val(); };
     f.onsubmit = e => { e.preventDefault();
       const b = val(), bad = !b.title.trim() ? 'title' : b.link.trim() && !/^https?:\/\/\S+$/.test(b.link.trim()) ? 'link' : '';
-      if(bad){ pmFail(PM_ERR[bad]); if(bad === 'link') document.getElementById('pmLinkBox').open = true; document.getElementById(bad === 'title' ? 'pmTitle' : 'pmUrl').focus(); return; }
+      if(bad){ pmFail(PM_ERR[bad]); document.getElementById(bad === 'title' ? 'pmTitle' : 'pmUrl').focus(); return; }
       pmDraft[pmWeek] = b; pmSend(Object.assign({ action:'pcMineSave', week:pmWeek }, b), 'pmSave', '기획을 보냈어요'); };
   }
 }

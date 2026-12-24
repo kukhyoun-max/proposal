@@ -1468,6 +1468,63 @@
   .jjh-names button{border-radius:4px; font-weight:500}
   .dl-main{border-radius:4px}
   .cta, .submit-main, .save-edit-btn, .mt-save, .tt-go, .sv-save, .evm-ok, .mc-open{border-radius:4px}
+  /* 홈 「내 개인 콘텐츠」 카드 (2026-12-21): 기획 입력 → 뮤즈 피드백 → 확인·수정. 틀은 .sv-* 그대로, 색은 변수만 써서 어두운 화면도 따라감 */
+  #jjhHome > #jjhSv:not([style*="none"]) + #jjhMe{border-top:1px solid var(--line);}
+  /* 첫 화면 개인·팀콘 두 칸 (2026-12-21 담당자 「첫 화면 자체를 개인/팀콘에 맞춤으로」): 고른 칸만 학교 노랑으로 채움, 글자는 늘 검정 */
+  .me-h{position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%);}   /* 화면 읽기용 제목. 눈에는 두 칸이 제목 */
+  .me-tabs{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); border:1px solid var(--ink); border-radius:4px; overflow:hidden; margin-bottom:20px;}
+  .me-tabs button{min-height:52px; padding:0 13px; border:0; border-radius:0; background:transparent; color:var(--ink); font:inherit; font-size:17px; font-weight:800; cursor:pointer;}
+  .me-tabs button + button{border-left:1px solid var(--ink);}
+  .me-tabs button[aria-selected="true"]{background:var(--point); color:#000;}
+  .me-tabs button:focus-visible{outline:3px solid var(--ink); outline-offset:-5px;}
+  .me-tabs button[aria-selected="true"]:focus-visible{outline-color:#000;}
+  .me-tabs i{display:inline-block; width:8px; height:8px; margin-left:6px; border-radius:50%; background:var(--point); vertical-align:3px;}
+  .me-tabs button[aria-selected="true"] i{background:#000;}
+  #jjhMe .me-t{margin:0; font-size:22px; font-weight:800; line-height:1.35; letter-spacing:-.4px; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+  #jjhMe .me-s{margin:4px 0 0; font-size:15px; line-height:1.5; color:var(--ink-soft); word-break:keep-all; overflow-wrap:anywhere;}
+  .tm-row{display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:14px 0; border:0; border-top:1px solid var(--line); background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer;}
+  .tm-list > .tm-row:first-child{border-top:0; padding-top:2px;}
+  .tm-row .x{flex:1; min-width:0;}
+  .tm-row b{display:block; font-size:17px; font-weight:800; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere;}
+  .tm-row .n{display:block; margin-top:3px; font-size:14px; line-height:1.45; color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;}
+  .tm-row .d{flex:none; font-size:20px; font-weight:800; letter-spacing:-.5px; font-variant-numeric:tabular-nums;}
+  .tm-row .d.hot{padding:3px 8px; border-radius:4px; background:var(--point); color:#000;}
+  .tm-as{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:13px; color:var(--ink-soft);}
+  .tm-as select{flex:1; min-height:44px; padding:0 10px; border:1px solid var(--line-input); background:transparent; color:var(--ink); font:inherit; font-size:16px;}
+  .tm-as option{color:#000; background:#fff;}
+  .pm-weeks{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+  .pm-weeks button{min-height:44px; padding:0 14px; border:1px solid var(--line-input); border-radius:4px; background:transparent; color:var(--ink-soft); font:inherit; font-size:14px; font-weight:600; cursor:pointer;}
+  .pm-weeks button[aria-pressed="true"]{border-color:var(--ink); color:var(--ink); font-weight:800;}
+  .pm-weeks i{display:inline-block; width:8px; height:8px; margin-left:6px; border-radius:50%; background:var(--point); vertical-align:2px;}
+  .pm-f{display:flex; flex-direction:column; gap:12px; margin-top:14px;}
+  .pm-f label{display:block; margin-bottom:5px; font-size:13px; font-weight:700; color:var(--ink);}
+  .pm-f label small{font-weight:400; color:var(--ink-soft);}
+  .pm-f input, .pm-f textarea{display:block; width:100%; box-sizing:border-box; padding:12px; border:1px solid var(--line-input); border-radius:4px; background:transparent; color:var(--ink); font:inherit; font-size:16px; line-height:1.5;}
+  .pm-f textarea{min-height:104px; resize:vertical;}
+  .pm-body{margin:6px 0 0; font-size:14px; line-height:1.6; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;}
+  .pm-a{display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:4px;}
+  .pm-fb{margin-top:12px; padding:14px; border:1px solid var(--line-input); border-radius:4px;}
+  .pm-fb.new{border:2px solid var(--point);}
+  .pm-fb b{font-size:14px; color:var(--ink);}
+  .pm-old{margin-top:10px; font-size:13.5px; color:var(--ink-soft);}
+  .pm-old summary{min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700;}
+  .pm-old summary::after{content:"펼치기"; margin-left:8px; font-weight:400; text-decoration:underline; text-underline-offset:3px;}
+  .pm-old[open] summary::after{content:"접기";}
+  .pm-old.lk{margin-top:6px;}
+  .pm-old.lk summary{font-weight:400; text-decoration:underline; text-underline-offset:4px;}
+  .pm-old.lk summary::after, .pm-old.lk[open] summary::after{content:none;}
+  .pm-old.lk .pm-weeks{margin-top:0;}
+  .pm-f .pm-old{margin-top:-6px;}
+  .tm-st{display:flex; gap:4px; margin-top:8px;}
+  .tm-st span{flex:1; padding-top:5px; border-top:3px solid var(--line); font-size:12px; color:var(--ink-soft); text-align:center; white-space:nowrap;}
+  .tm-st span.done{border-top-color:var(--ink);}
+  .tm-st span.cur{border-top-color:var(--point); color:var(--ink); font-weight:800;}
+  .tm-q{margin:18px 0 0; font-size:14px; font-weight:700; color:var(--ink);}
+  .tm-more{padding:0; border:0; background:none; font:inherit; font-size:14px; cursor:pointer;}
+  .pm-act{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .pm-act .sv-save{flex:1 1 130px; width:auto;}
+  .pc-plan-box:has(.pc-self){flex-wrap:wrap;}
+  .pc-self{flex:1 0 100%; margin-top:4px; font-size:13px; line-height:1.55; color:var(--ink-soft); white-space:pre-wrap; overflow-wrap:anywhere;}
   .ld-banner{border-radius:4px}
   .pick, .sub-btns button, .modal-ok{border-radius:4px}
   input[type="text"], input:not([type]), textarea, select{border-radius:4px}
@@ -2507,6 +2564,100 @@
 .dl-tag, .status-pill, .dday, .eqi-kit .m{position:relative; top:1px;} .jjh-post .pf{position:relative; top:.5px;} .ia-pill{position:relative; top:-1px;}
 .ab-pill{vertical-align:1px;} .sc-pill, .sv-ok{vertical-align:1.5px;} .eq-bad, .jjh-row .tag{vertical-align:1px;} .sc-why-k, .jjh-row .dup{vertical-align:.5px;}
 </style>
+<style id="tossHome">/* 홈 토스식 (2026-12-22 담당자 「토스식으로」, 시안 「JJ 스튜디오 첫 화면 트렌드 2안」 B안).
+   범위: 첫 화면(#panel1)과 그때의 위 막대·아래 메뉴만. 다른 화면은 아직 그대로. 앞 style의 --purple·--point는 건드리지 않고 --ts-* 새 색만 씀.
+   선택자에 #panel1을 붙여 앞의 흑백·어두운 화면 규칙보다 우선. 회색 글자는 흰 바탕 4.5:1 이상(#4E5968 7.4:1, #6B7684 4.6:1) */
+:root{--ts-bg:#F2F4F6;--ts-card:#fff;--ts-ink:#191F28;--ts-sub:#4E5968;--ts-faint:#6B7684;--ts-fill:#F2F4F6;--ts-fill2:#F9FAFB;--ts-line:#E5E8EB;
+  --ts-blue:#0070C8;--ts-blue-t:#0067B8;--ts-blue-l:#E8F3FF;--ts-red:#F04452;--ts-track:#E5E8EB}
+:root[data-theme="dark"]{--ts-bg:#17171C;--ts-card:#222229;--ts-ink:#F2F3F5;--ts-sub:#C3C8CF;--ts-faint:#A5ACB5;--ts-fill:#2C2C35;--ts-fill2:#2A2A32;--ts-line:#33333D;
+  --ts-blue:#0070C8;--ts-blue-t:#6AB4F5;--ts-blue-l:#1D3247;--ts-red:#FF6B76;--ts-track:#3A3A45}
+/* 첫 화면일 때 바탕·위 막대 */
+body:has(#panel1.active):not(:has(#formView[style*="none"])), body:has(#panel1.active):not(:has(#formView[style*="none"])) #formView{background:var(--ts-bg)}
+body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{background:var(--ts-bg); border-bottom:0}
+#panel1{color:var(--ts-ink); padding-top:4px}
+/* 칸: 회색 바탕 위 흰 칸, 테두리 없음, 둥근 모서리 */
+#panel1 .jjh-card, #panel1 .overview-wrap{background:var(--ts-card); border:0; border-radius:22px; padding:22px 20px; margin:0 0 12px}
+#panel1 #jjhHome > .jjh-card{border-top:0}
+#panel1 .jjh-card.jjh-best{padding-top:22px}
+#panel1 .jjh-sc h3, #panel1 .jjh-plan h2.heading, #panel1 .overview-title{font-size:19px; font-weight:700; letter-spacing:-.5px; color:var(--ts-ink); margin:0 0 14px}
+/* 개인·팀콘 두 칸: 회색 줄 안에 고른 칸만 흰색 */
+#panel1 .me-tabs{background:var(--ts-fill); border:0; border-radius:14px; padding:4px; gap:4px; margin:0 0 20px}
+#panel1 .me-tabs button{min-height:46px; border:0; border-radius:11px; background:transparent; color:var(--ts-sub); font-size:16px; font-weight:700}
+#panel1 .me-tabs button + button{border-left:0}
+#panel1 .me-tabs button[aria-selected="true"]{background:var(--ts-card); color:var(--ts-ink); box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#panel1 .me-tabs button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-2px}
+#panel1 .me-tabs i, #panel1 .me-tabs button[aria-selected="true"] i{width:6px; height:6px; background:var(--ts-red); vertical-align:4px}
+/* 큰 한 문장 + 3D 아이콘 (상태마다 아이콘만 바뀜, 글·기능은 그대로) */
+#panel1 .me-t{font-size:24px; font-weight:700; line-height:1.36; letter-spacing:-.8px; color:var(--ts-ink); margin:0; min-height:58px; padding-right:70px;
+  background:url(i3d/memo.webp) right top / 58px 58px no-repeat}
+#panel1 #jjhPc:has(.pm-fb.new) .me-t{background-image:url(i3d/party_popper.webp)}
+#panel1 #jjhPc:has(.pm-fb:not(.new)) .me-t, #panel1 #jjhPc:not(:has(form)):not(:has(.pm-fb)) .me-t{background-image:url(i3d/speech_balloon.webp)}
+#panel1 #jjhTm .me-t{background-image:url(i3d/clapper_board.webp)}
+#panel1 .me-s{font-size:15px; color:var(--ts-sub); margin:4px 0 0; line-height:1.5}
+#panel1 #pmSub{display:inline-block; margin-top:8px; padding:4px 9px; border-radius:8px; background:var(--ts-blue-l); color:var(--ts-blue-t); font-size:14px; font-weight:700}
+#panel1 .sv-t{font-size:22px; font-weight:700; letter-spacing:-.6px; color:var(--ts-ink)}
+#panel1 .sv-s, #panel1 .sv-msg{color:var(--ts-sub)}
+/* 입력칸: 테두리 대신 회색 채움, 누르면 파란 테두리 */
+#panel1 .pm-f{gap:10px; margin-top:18px}
+#panel1 .pm-f label{font-size:14px; font-weight:600; color:var(--ts-sub); margin-bottom:6px}
+#panel1 .pm-f input, #panel1 .pm-f textarea, #panel1 .tm-as select{border:1.5px solid transparent; border-radius:14px; background:var(--ts-fill); color:var(--ts-ink); padding:13px 15px}
+#panel1 .pm-f input:focus, #panel1 .pm-f textarea:focus, #panel1 .tm-as select:focus{outline:0; border-color:var(--ts-blue-t); background:var(--ts-card)}
+#panel1 .pm-f input::placeholder, #panel1 .pm-f textarea::placeholder{color:var(--ts-faint)}
+/* 버튼: 파란 버튼 하나, 보조는 연한 파랑 */
+#panel1 .sv-save{min-height:54px; border-radius:16px; background:var(--ts-blue); color:#fff; font-size:17px; font-weight:700; border:0}
+#panel1 .sv-save.alt{background:var(--ts-blue-l); color:var(--ts-blue-t); border:0}
+#panel1 .pm-act{margin-top:16px}
+/* 피드백 */
+#panel1 .pm-fb{border:0; border-radius:16px; background:var(--ts-fill2); padding:16px; margin-top:16px}
+#panel1 .pm-fb.new{border:0; background:var(--ts-blue-l)}
+#panel1 .pm-body, #panel1 .pm-fb b{color:var(--ts-ink)}
+#panel1 .pm-old, #panel1 .pm-old summary{color:var(--ts-sub)}
+#panel1 .pm-a, #panel1 .tm-more{color:var(--ts-blue-t)}
+#panel1 .pm-weeks button{border:0; border-radius:12px; background:var(--ts-fill); color:var(--ts-sub); font-weight:600}
+#panel1 .pm-weeks button[aria-pressed="true"]{background:var(--ts-blue-l); color:var(--ts-blue-t); font-weight:700}
+#panel1 .pm-weeks i{background:var(--ts-red)}
+/* 팀콘 줄: 목록 + 얇은 진행 막대 */
+#panel1 .tm-row{border-top:1px solid var(--ts-line); color:var(--ts-ink)}
+#panel1 .tm-row b{font-size:17px; font-weight:700; letter-spacing:-.3px}
+#panel1 .tm-row .n{color:var(--ts-sub)}
+#panel1 .tm-row .d{font-size:16px; font-weight:700; color:var(--ts-blue-t)}
+#panel1 .tm-row .d.hot{background:var(--ts-blue-l); color:var(--ts-blue-t); border-radius:8px; padding:4px 8px}
+#panel1 .tm-st{gap:3px}
+#panel1 .tm-st span{border-top:5px solid var(--ts-track); border-radius:3px 3px 0 0; color:var(--ts-faint); padding-top:6px}
+#panel1 .tm-st span.done{border-top-color:var(--ts-blue)}
+#panel1 .tm-st span.cur{border-top-color:var(--ts-blue); color:var(--ts-blue-t); font-weight:700}
+#panel1 .tm-q{color:var(--ts-ink); font-size:15px}
+#panel1 .tm-as{color:var(--ts-sub)}
+/* 이번 주 마감: 회색 작은 칸, D-day는 파랑 */
+#panel1 .overview-wrap{border-top:0; margin-top:0}
+#panel1 .dl-main{background:var(--ts-fill); border:0; border-radius:16px; padding:16px}
+#panel1 .dl-d{color:var(--ts-blue-t); font-size:22px}
+#panel1 .dl-txt b{color:var(--ts-ink)} #panel1 .dl-txt small{color:var(--ts-sub)}
+#panel1 .dl-main.urgent{background:var(--ts-blue-l)}
+#panel1 .dl-main.urgent, #panel1 .dl-main.urgent *{color:var(--ts-ink) !important}
+#panel1 .dl-main.urgent .dl-d{color:var(--ts-blue-t) !important}
+/* 일정 칸·기획서 쓰기 칸 */
+#panel1 .jjh-chips button{border-radius:99px; background:var(--ts-fill); color:var(--ts-sub); font-weight:600}
+#panel1 .jjh-chips button.on{background:var(--ts-ink); color:var(--ts-card)}
+#panel1 .jjh-row .t{color:var(--ts-ink)} #panel1 .jjh-row .t small{color:var(--ts-faint)}
+#panel1 .jjh-row + .jjh-row{border-top-color:var(--ts-line)}
+#panel1 .jjh-row .ico, #panel1 .jjh-row .addcal{background:var(--ts-fill) !important; border-radius:14px}
+#panel1 .jjh-plan-h .lb{color:var(--ts-sub)}
+#panel1 .progress-seg{background:var(--ts-track)} #panel1 .progress-seg.done, #panel1 .progress-seg.current{background:var(--ts-blue)} #panel1 .progress-label{color:var(--ts-faint)}
+#panel1 .jjh-names button{border-radius:12px; border:0; background:var(--ts-fill); color:var(--ts-ink); font-weight:600}
+/* 휴대폰 아래 메뉴: 첫 화면에서만. 위 막대의 글자 메뉴는 숨기고 같은 버튼을 누르게 함(관리자 검토는 위에 남김) */
+.ts-nav{display:none}
+@media (max-width:767px){
+  body:has(#panel1.active):not(:has(#formView[style*="none"])) .ts-nav{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--ts-card); border-top:1px solid var(--ts-line); padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  body:has(#panel1.active):not(:has(#formView[style*="none"])) :is(#btnGuide, #btnMy, #btnEquipPublic, #btnStatusToggle){display:none !important}
+  body:has(#panel1.active):not(:has(#formView[style*="none"])) .content{padding-bottom:96px}
+  body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar:has(#btnAdminToggle:not([style*="none"])) #btnAdminToggle{margin-left:auto}
+}
+.ts-nav button{flex:1; min-height:52px; border:0; background:none; font:inherit; font-size:11.5px; font-weight:600; color:var(--ts-faint); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; padding:0}
+.ts-nav button[aria-current="page"]{color:var(--ts-ink)}
+.ts-nav svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ts-nav button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-4px; border-radius:12px}
+</style>
 </head>
 <body>
 <div id="jjGate" style="position:fixed; inset:0; z-index:9999; background:#F5F5F5; display:flex; align-items:center; justify-content:center; padding:16px;">
@@ -2533,6 +2684,15 @@
   </div>
 </div>
 
+<!-- 휴대폰 첫 화면 아래 메뉴 (2026-12-22 토스식). 누르면 위 막대의 같은 버튼을 누름 -->
+<nav class="ts-nav" aria-label="메뉴">
+  <button type="button" aria-current="page" data-go="btnHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+  <button type="button" data-go="btnGuide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>가이드</button>
+  <button type="button" data-go="btnMy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>내 성과</button>
+  <button type="button" data-go="btnEquipPublic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
+  <button type="button" data-go="btnStatusToggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>현황</button>
+</nav>
+<script>document.querySelector('.ts-nav').addEventListener('click', function(e){ var b = e.target.closest('[data-go]'); if(b){ if(b.dataset.go === 'btnHome') window.scrollTo(0, 0); else document.getElementById(b.dataset.go).click(); } });</script>
 <script>(function(){ // 어둡게 보기: 고른 적이 없으면 기기 설정을 따르고(2026-11-05 담당자), 고르면 그 설정 유지. 3D 화면(light3d)과 같이 쓴다
   var r = document.documentElement, b = document.getElementById('btnTheme'), m = matchMedia('(prefers-color-scheme: dark)');
   function show(){ var d = r.dataset.theme === 'dark'; b.innerHTML = d ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'; b.setAttribute('aria-label', d ? '밝게 보기' : '어둡게 보기'); }
@@ -2558,11 +2718,18 @@
       <div id="jjhHome">
         <section class="ld-banner" id="jjhLead" aria-live="polite" style="display:none"></section>
         <section class="jjh-card sv-card" id="jjhSv" aria-label="행사 지원 조사" style="display:none"></section>
+        <section class="jjh-card sv-card" id="jjhMe" aria-label="내 콘텐츠" style="display:none">
+          <h2 class="me-h" id="meHi">내 콘텐츠</h2>
+          <div class="me-tabs" id="meTabs" role="tablist" aria-label="개인·팀콘 고르기"></div>
+          <p class="sv-msg" id="meLoad" role="status">불러오는 중이에요.</p>
+          <div id="jjhPc" role="tabpanel" aria-labelledby="meTab_pc" hidden></div>
+          <div id="jjhTm" role="tabpanel" aria-labelledby="meTab_tm" hidden></div>
+        </section>
         <div class="jjh-card jjh-mine" id="jjhMine" role="group" aria-label="내 이름 연결" style="display:none">
           <div class="k"><span id="jjhMineMon">이번 달</span> 내 기록 <span class="go" id="jjhMineGo" style="display:none">›</span></div>
           <div id="jjhMineBody"><div class="msg">기록 불러오고 있어요</div></div>
         </div>
-        <div class="jjh-card jjh-best wait" id="jjhBest" role="button" tabindex="0" aria-label="1등 근거 보기">
+        <div class="jjh-card jjh-best wait" id="jjhBest" style="display:none" role="button" tabindex="0" aria-label="1등 근거 보기">
           <svg class="cup" viewBox="8 8 68 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 18h-7a8 8 0 0 0 7 14M62 18h7a8 8 0 0 1-7 14"/>
             <path d="M22 13h40v23a20 20 0 0 1-40 0z"/>
@@ -2612,7 +2779,7 @@
         <summary>시리즈·제목은 이렇게 써요</summary>
         <p>· <b>콘텐츠(시리즈)</b>는 목록에서 골라주세요. 글자가 하나만 달라도 게시물과 자동으로 연결되지 않아요.</p>
         <p>· 편 이름은 따로 쓰지 않아요. 업로드되면 시리즈 단위로 자동 카운트돼요.</p>
-        <p>· 개인콘은 기획서 대신 기장에게 카톡으로 보내주세요.</p>
+        <p>· 개인콘은 여기 말고 홈의 <b>내 개인 콘텐츠</b>에 넣어 주세요.</p>
         <p>· 아래 <b>🎬 줄</b>을 캡션 크레딧 첫 줄에 그대로 붙여주세요.</p>
         <p>· 게시물 제목(썸네일·캡션 첫 줄)은 자유롭게 지어도 돼요. 연결은 🎬 줄로만 해요.</p>
       </details>
@@ -2899,6 +3066,7 @@
   <div class="content" style="padding-top:0;">
     <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">매주 수요일(기획서 마감 16시)마다 칸이 생겨요. 앞으로 2회차는 「예정」 칸으로 보여서 쉬는 주를 미리 휴회로 둘 수 있어요. 기획서를 먼저 입력해 저장하고, 다음 주 월요일 콘텐츠 마감(자정) 뒤에 같은 칸을 눌러 콘텐츠를 이어서 입력하면 돼요.</p>
     <button type="button" class="mc-open pp-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>갠콘 기획서 붙여넣기</button>
+    <div id="pcMuse" hidden></div>
     <div class="mt-weeks" id="pcWeeks"></div>
     <div class="pc-head">
       <p id="pcCycle"></p>
@@ -5061,6 +5229,7 @@ async function refreshOverview(){
   try{
     const rows = await sheetGetAll();
     try{ fillSeriesList(rows); syncSeriesWarn(); }catch(e){}
+    if(Array.isArray(rows)){ tmRows = rows; tmRender(); }
     const items = [];
     (rows || []).forEach(r => {
       const st = r['상태'], title = r['제목'] || '(제목 없음)', lead = r['작성자(팀장)'] || '';
@@ -5073,7 +5242,7 @@ async function refreshOverview(){
     listEl.innerHTML = items.length
       ? items.map(it => `<div class="dl-row"><span class="dl-tag ${it.cls}">${it.tag}</span><span class="dl-date">${it.d === range.today ? '오늘' : ovFmt(it.d)}</span><span class="dl-title">${esc(it.title)}${it.lead ? ' · ' + nbList(esc(it.lead)) : ''}</span></div>`).join('')
       : '<div class="dl-empty">7일 안에 잡힌 팀콘텐츠 촬영·영상 제출 일정이 없어요.</div>';
-  }catch(e){ listEl.innerHTML = ''; }
+  }catch(e){ listEl.innerHTML = ''; if(!tmRows){ tmFail = true; tmRender(); } }
 }
 
 async function showView(viewId){
@@ -5537,6 +5706,235 @@ document.addEventListener('visibilitychange', () => { if(document.visibilityStat
 setTimeout(() => mcRun(false), 2500);
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') mcRun(false); });
 setInterval(() => { if(document.visibilityState === 'visible'){ mcRun(false); if(document.getElementById('jjhLead').style.display !== 'none') leadHomeLoad(); } }, 120000);
+
+// ───── 홈 「내 개인 콘텐츠」: 기획 입력 → 뮤즈 피드백 → 확인·수정 (2026-12-21 담당자, 서버 PcMine.gs) ─────
+// 누구 것인지는 서버가 로그인 계정 → 「계정연결」로 정한다. 본인 내용이라 이 기기에 저장하지 않는다(휴대폰을 같이 쓰면 남의 피드백이 보일 수 있음)
+let pmData = null, pmWeek = '', pmEdit = false, pmBusy = false, pmDraft = {}, pmMsg = '', pmSeq = 0, pmMore = false;
+const PM_ERR = { not_linked:'이 계정이 아직 이름과 연결되지 않았어요.', title:'제목을 적어 주세요.', link:'링크는 https:// 로 시작하는 주소로 넣어 주세요.', week:'이 회차는 마감이 지났거나 쉬는 회차예요. 새로고침해 주세요.',
+  not_mine:'내 기획을 찾지 못했어요. 새로고침해 주세요.', feedback:'피드백을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.', changed:'그사이 피드백이 새로 바뀌었어요. 다시 읽어 주세요.' };
+const pmItem = () => ((pmData && pmData.items) || []).find(x => x.week === pmWeek) || null;
+const pmOpen = () => ((pmData && pmData.weeks) || []).some(x => x.week === pmWeek);
+const pmNew = x => !!(x.fb && !x.acked);
+// 기획서 마감 = 회차 수요일 16시. 지각으로 볼지는 관리자가 정하므로 지났다는 사실만 적음
+const pmPlanDue = w => Date.now() >= new Date(w + 'T16:00:00+09:00').getTime() ? mtFmt(w) + ' 16시 마감이 지났어요. 아직 보낼 수 있어요.' : mtFmt(w) + ' 16시까지 보내 주세요';
+const pmTyping = () => Object.keys(pmDraft).length > 0;
+async function pmLoad(){
+  if(!memberToken() || pmBusy || pmTyping()) return;
+  const seq = ++pmSeq;
+  let r = null; try{ r = await attendJsonpCall({ action:'pcMineList' }); }catch(e){}
+  if(seq !== pmSeq || pmBusy || pmTyping()) return;   // 기다리는 동안 쓰기 시작했으면 덮지 않음
+  if(!r || !r.ok){ // 예전 서버(unknown action)면 카드를 띄우지 않음
+    if(!pmData && r && /unknown action/.test(String(r.error))){ meSet('pc', null); return; }
+    if(!pmData){ const el = document.getElementById('jjhPc'); meSet('pc', { u:1 }); el.innerHTML = '<p class="sv-msg">불러오지 못했어요.</p><div class="pm-act"><button type="button" class="sv-save alt" id="pmRetry">다시 불러오기</button></div>'; document.getElementById('pmRetry').onclick = pmLoad; }
+    return;
+  }
+  if(r.preview && pmData && pmData.preview) return;   // 관리자 미리보기에서 넣어 본 값 유지
+  pmApply(r); pmRender();
+}
+function pmApply(r){
+  pmData = r;
+  const all = pmTabs().map(x => x.week);
+  if(!all.includes(pmWeek)){ const n = (r.items || []).find(pmNew); pmWeek = n ? n.week : r.def; }
+}
+// 회차 단추: 지금 쓸 수 있는 회차 + 아직 확인 안 한 피드백이 있는 지난 회차
+function pmTabs(){
+  const w = (pmData.weeks || []).slice();
+  (pmData.items || []).forEach(x => { if((pmNew(x) || x.week === pmWeek) && !w.some(y => y.week === x.week)) w.push({ week:x.week, due:x.due }); });
+  return w.sort((a, b) => a.week.localeCompare(b.week));
+}
+function pmRender(){
+  const el = document.getElementById('jjhPc'), d = pmData;
+  if(!d || (d.exempt && !(d.items || []).length)){ meSet('pc', null); return; }
+  meSet('pc', pmTab());
+  if(d.need === 'name'){
+    el.innerHTML = '<div class="sv-t">먼저 내 이름을 연결해 주세요</div><p class="sv-s">한 번만 연결하면 기획을 넣고 피드백을 볼 수 있어요.</p><div class="pm-act"><button type="button" class="sv-save" id="pmLink">내 이름 연결하기</button></div>';
+    document.getElementById('pmLink').onclick = () => {
+      const c = document.getElementById('jjhMine');
+      if(c.style.display !== 'none'){ c.scrollIntoView({ block:'center', behavior:'smooth' }); return; }
+      try{ localStorage.removeItem('jjMineSkip_v1'); }catch(e){} location.reload();
+    };
+    return;
+  }
+  const tabs = pmTabs(), cur = tabs.find(x => x.week === pmWeek), x = pmItem(), open = pmOpen(), form = open && (!x || pmEdit), D = pmDraft[pmWeek];
+  if(!cur){ el.innerHTML = '<p class="sv-msg">지금은 쉬는 회차예요.</p>'; return; }
+  const v = D || x || { title:'', body:'', link:'' };
+  // 화면에는 큰 글 하나(지금 상태) + 작은 글 하나만. 다른 주·참고 링크는 접어 둠 (2026-12-21 담당자 「복잡해」)
+  const head = form ? (x ? '기획 고치기' : '이번엔 뭘 만들어요?') : pmNew(x) ? '피드백이 왔어요' : x.fb ? '피드백을 확인했어요' : x.prev ? '고친 기획을 보냈어요' : '기획을 보냈어요';
+  const sub = form ? (x ? '' : pmPlanDue(pmWeek)) : x.title;
+  const url = x ? safeUrl(x.link) : '', others = tabs.filter(t => t.week !== pmWeek && d.items.some(i => i.week === t.week && pmNew(i)));
+  el.innerHTML = `${d.preview ? '<p class="sv-s" style="margin:0 0 8px">관리자 미리보기(저장 안 됨)</p>' : ''}
+    <h3 class="me-t">${esc(head)}</h3>${sub ? `<p class="me-s" id="pmSub">${esc(sub)}</p>` : ''}
+    ${form ? `<form class="pm-f" id="pmForm" novalidate>
+      <div><label for="pmTitle">제목</label><input id="pmTitle" type="text" maxlength="100" autocomplete="off" value="${esc(v.title)}"></div>
+      <div><label for="pmBody">내용</label><textarea id="pmBody" maxlength="2000" placeholder="무엇을 어떻게 찍을지 적어 주세요">${esc(v.body)}</textarea></div>
+      <details class="pm-old lk" id="pmLinkBox"${v.link ? ' open' : ''}><summary>참고 링크 넣기</summary><input id="pmUrl" type="url" inputmode="url" maxlength="500" autocomplete="off" aria-label="참고 링크" placeholder="https://" value="${esc(v.link)}"></details>
+      ${x && (x.fb || x.prev) ? `<details class="pm-old" open><summary>받은 피드백</summary><p class="pm-body">${esc(x.fb || x.prev)}</p></details>` : ''}
+      <div class="pm-act" style="margin-top:0">${x ? '<button type="button" class="sv-save alt" id="pmCancel">취소</button>' : ''}<button type="submit" class="sv-save" id="pmSave">보내기</button></div></form>`
+    : `${x.fb ? `<div class="pm-fb${pmNew(x) ? ' new' : ''}"><p class="pm-body">${esc(x.fb)}</p></div>` : `<p class="me-s" role="status">${d.fbErr ? '피드백을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.' : '피드백이 오면 여기에 나와요.'}</p>`}
+      ${!x.fb && x.prev ? `<details class="pm-old"><summary>지난 피드백</summary><p class="pm-body">${esc(x.prev)}</p></details>` : ''}
+      ${!open && (x.body || url) ? `<details class="pm-old"><summary>내가 쓴 기획</summary>${x.body ? `<p class="pm-body">${esc(x.body)}</p>` : ''}${url ? `<a class="pm-a" href="${esc(url)}" target="_blank" rel="noopener">참고 링크 열기</a>` : ''}</details>` : ''}
+      <div class="pm-act">${open ? '<button type="button" class="sv-save alt" id="pmFix">기획 고치기</button>' : ''}${pmNew(x) ? '<button type="button" class="sv-save" id="pmAck">확인했어요</button>' : ''}</div>`}
+    <p class="sv-msg err" id="pmMsg" role="alert" style="margin-top:8px"${pmMsg ? '' : ' hidden'}>${esc(pmMsg)}</p>
+    ${tabs.length > 1 ? `<details class="pm-old lk" id="pmMoreBox"${pmMore || others.length ? ' open' : ''}><summary>다른 주 보기</summary><div class="pm-weeks" role="group" aria-label="콘텐츠 마감일 고르기">${tabs.map(t => { const it = d.items.find(i => i.week === t.week); return `<button type="button" data-w="${esc(t.week)}" aria-pressed="${t.week === pmWeek}">${esc(mtFmt(t.due))} 마감${it && pmNew(it) ? '<i role="img" aria-label="새 피드백"></i>' : ''}</button>`; }).join('')}</div></details>` : ''}`;
+  const mb = document.getElementById('pmMoreBox'); if(mb) mb.ontoggle = () => { pmMore = mb.open; };
+  const on = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
+  el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { if(pmBusy) return; pmWeek = b.dataset.w; pmEdit = !!pmDraft[pmWeek]; pmMsg = ''; pmRender(); });
+  on('pmFix', () => { pmEdit = true; pmMsg = ''; pmRender(); document.getElementById('pmTitle').focus(); });
+  on('pmCancel', () => { delete pmDraft[pmWeek]; pmEdit = false; pmMsg = ''; pmRender(); });
+  on('pmAck', () => pmSend({ action:'pcMineAck', id:x.id, fh:x.fh }, 'pmAck', '확인했어요'));
+  const f = document.getElementById('pmForm');
+  if(f){
+    const val = () => ({ title: document.getElementById('pmTitle').value, body: document.getElementById('pmBody').value, link: document.getElementById('pmUrl').value });
+    f.oninput = () => { pmDraft[pmWeek] = val(); };
+    f.onsubmit = e => { e.preventDefault();
+      const b = val(), bad = !b.title.trim() ? 'title' : b.link.trim() && !/^https?:\/\/\S+$/.test(b.link.trim()) ? 'link' : '';
+      if(bad){ pmFail(PM_ERR[bad]); if(bad === 'link') document.getElementById('pmLinkBox').open = true; document.getElementById(bad === 'title' ? 'pmTitle' : 'pmUrl').focus(); return; }
+      pmDraft[pmWeek] = b; pmSend(Object.assign({ action:'pcMineSave', week:pmWeek }, b), 'pmSave', '기획을 보냈어요'); };
+  }
+}
+// 「개인」 칸이 얼마나 급한지(u)와 점(dot): 확인 안 한 피드백 → 아직 안 낸 기획(이번 회차) → 기다림
+function pmTab(){
+  const d = pmData; if(d.need === 'name') return { u:1 };
+  if((d.items || []).some(pmNew)) return { u:3, dot:1 };
+  if(!(d.weeks || []).length || d.items.some(i => i.week === d.def)) return { u:0 };
+  return { u: meDays(d.def) <= 2 ? 3 : 2, dot:1 };
+}
+function pmFail(t){ pmMsg = t; const m = document.getElementById('pmMsg'); if(m){ m.textContent = t; m.hidden = false; } }
+async function pmSend(body, btn, done){
+  if(pmBusy) return;
+  const b = document.getElementById(btn), label = b.textContent, week = pmWeek;
+  if(pmData.preview){ // 관리자 미리보기: 서버에 보내지 않고 이 창에서만 바뀜
+    const it = { id:'preview', week, due:pmTabs().find(t => t.week === week).due, title:body.title, body:body.body, link:body.link, fb:'', prev:'', fh:'', acked:false };
+    pmData.items = pmData.items.filter(i => i.week !== week).concat(it); delete pmDraft[week]; pmEdit = false; pmMsg = ''; pmRender(); return;
+  }
+  pmBusy = true; pmSeq++; b.disabled = true; b.textContent = '보내는 중…';
+  document.querySelectorAll('#pmForm input, #pmForm textarea, #pmCancel').forEach(i => { i.disabled = true; });
+  let r = null; try{ r = await mcPost(body); }catch(e){}
+  pmBusy = false;
+  if(r && r.ok){ delete pmDraft[week]; pmEdit = false; pmMsg = ''; pmApply(r); pmRender(); showToast(done); return; }
+  memberCheckReply(r);
+  const t = !r ? '서버에 연결하지 못했어요. 쓴 내용은 그대로 있으니 다시 눌러 주세요.' : PM_ERR[r.error] || jjErrText(r);
+  if(r && r.error === 'changed' && r.items){ pmMsg = t; pmApply(r); pmRender(); return; }
+  document.querySelectorAll('#pmForm input, #pmForm textarea, #pmCancel').forEach(i => { i.disabled = false; });
+  b.disabled = false; b.textContent = label; pmFail(t);
+}
+
+// ───── 첫 화면 「개인 | 팀콘」 두 칸 (2026-12-21 담당자 「첫 화면 자체를 개인/팀콘에 맞춤으로」) ─────
+// 칸에는 이름과 할 일 점만, 고른 칸의 내용만 아래에 열린다(같은 날 「복잡해」로 줄임). 처음 열리는 칸은 더 급한 쪽(u가 큰 쪽, 같으면 개인). 한 번 정해지면 저절로 바뀌지 않음
+// ME[k]: undefined = 불러오는 중, null = 이 사람에게 없는 칸, { u 급한 정도 0~3, dot 할 일 있음 }
+const ME = {}, ME_NAME = { pc:'개인', tm:'팀콘' };
+let mePick = '', meWait = 0;
+const meDays = ymd => Math.round((new Date(ymd + 'T00:00:00') - new Date(mtYmd(new Date()) + 'T00:00:00')) / 864e5);
+function meSet(k, v){ ME[k] = v; meRender(); }
+function meRender(){
+  const ks = ['pc', 'tm'].filter(k => ME[k] !== null), box = document.getElementById('jjhMe');
+  if(!memberToken() || !ks.length){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  const ready = ks.filter(k => ME[k]);
+  if(!ks.includes(mePick)) mePick = '';
+  if(!mePick && ready.length){ // 두 칸이 다 오거나, 하나만 온 채 1.2초가 지나면 처음 열 칸을 정함
+    if(ready.length === ks.length || meWait === 2) mePick = ready.sort((a, b) => ME[b].u - ME[a].u || (a === 'pc' ? -1 : 1))[0];
+    else if(!meWait){ meWait = 1; setTimeout(() => { meWait = 2; meRender(); }, 1200); }
+  }
+  const tabs = document.getElementById('meTabs'), had = tabs.contains(document.activeElement);
+  tabs.innerHTML = ks.map(k => { const v = ME[k] || {}, on = k === mePick;
+    return `<button type="button" role="tab" id="meTab_${k}" data-k="${k}" aria-controls="${k === 'pc' ? 'jjhPc' : 'jjhTm'}" aria-selected="${on}" tabindex="${on || (!mePick && k === ks[0]) ? 0 : -1}">${ME_NAME[k]}${v.dot ? '<i role="img" aria-label="할 일 있음"></i>' : ''}</button>`; }).join('');
+  if(had && mePick) document.getElementById('meTab_' + mePick).focus();
+  document.getElementById('meLoad').hidden = !!(mePick && ME[mePick]);
+  document.getElementById('jjhPc').hidden = mePick !== 'pc'; document.getElementById('jjhTm').hidden = mePick !== 'tm';
+}
+document.getElementById('meTabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if(b){ mePick = b.dataset.k; meRender(); } });
+document.getElementById('meTabs').addEventListener('keydown', e => {
+  if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const o = [...e.currentTarget.children].find(b => b.dataset.k !== mePick); if(o){ e.preventDefault(); mePick = o.dataset.k; meRender(); }
+});
+
+// 「팀콘」 칸: 기획서 현황과 같은 목록에서 내 이름이 들어간 것만(팀장·팀원·촬영·편집·출연). 팀 명단 탭은 옛 값이 있어 쓰지 않음
+// 보기만 하고 서버에 쓰지 않는다. 줄을 누르면 원래 기획서 상세가 열리고, 수정·단계 버튼은 거기서
+let tmRows = null, tmFail = false, tmAs = '', tmAll = false;
+const TM_STEPS = ['기획', '승인', '촬영', '편집', '업로드'], TM_AT = { pending:0, rejected:0, approved:1, filming:2, editing:3, completed:4, uploaded:4 };
+const tmDay = n => n === 0 ? '오늘' : n > 0 ? 'D-' + n : '';
+function tmName(){ return JJ_ME && JJ_ME.admin ? tmAs : (JJ_ME && JJ_ME.name) || ''; }
+function tmNext(r){ // 그 기획의 다음 할 일 한 줄. u: 3 = 오늘·내일이거나 지났거나 반려
+  const at = (ymd, what) => { const n = meDays(ymd); return { d:ymd, n, u: n <= 1 ? 3 : 1, t: n < 0 ? what + '일 지남' : (n === 0 ? '오늘 ' : n === 1 ? '내일 ' : mtFmt(ymd) + ' ') + what, x: n < 0 ? what + '일(' + mtFmt(ymd) + ')이 지났어요' : what + ' ' + mtFmt(ymd) }; };
+  if(r.status === 'rejected') return { u:3, t:'반려됨', x:'반려됐어요' + (r.rejectReason ? ': ' + r.rejectReason : '. 상세에서 확인해 주세요') };
+  if(r.status === 'pending') return { u:0, t:'승인 대기', x:'승인을 기다리고 있어요' };
+  if(r.status === 'approved' || r.status === 'filming'){ if(r.filmdate && meDays(r.filmdate) >= 0) return at(r.filmdate, '촬영'); if(!r.filmdate) return { u:1, t:'촬영일 미정', x:'촬영일을 아직 안 정했어요' }; }
+  if(['approved','filming','editing'].includes(r.status)) return r.submitdate ? at(r.submitdate, '영상 제출') : { u:1, t:'제출일 미정', x:'영상 제출일을 아직 안 정했어요' };
+  if(r.status === 'completed') return { u:0, t:'업로드 대기', x:'제작이 끝났어요. 업로드를 기다리고 있어요' };
+  return { u:0, t:'업로드 완료', x:'올라갔어요' + (r.uploadedAt ? ' ' + mtFmt(r.uploadedAt) : '') };
+}
+function tmMine(recs, me){
+  // 「가나(촬영)」「가나·다라」「가나 외 2명」처럼 적어도 이름을 찾음
+  const has = v => String(v || '').split(/[,\/、·\n]+/).map(s => s.replace(/\(.*?\)|외\s*\d+\s*명/g, '').trim()).includes(me), ago = v => { const y = ovYmd(v); return y ? -meDays(y) : 9999; };
+  return recs.filter(r => [r.lead, r.member, r.filming, r.editing, r.extra].some(has)).filter(r =>
+    r.status === 'dropped' ? false : r.status === 'uploaded' ? ago(r.uploadedAt) <= 7 : r.status === 'rejected' ? ago(r.reviewedAt || r.submittedAt) <= 14
+    : Math.min(ago(r.submittedAt), ago(r.filmdate), ago(r.submitdate)) <= 60) // 상태가 안 바뀐 채 두 달 지난 옛 기획서는 뺌
+    .map(r => ({ r, nx: tmNext(r), lead: has(r.lead), role: [has(r.lead) && '팀장', has(r.filming) && '촬영', has(r.editing) && '편집', has(r.extra) && '출연'].filter(Boolean).join(', ') || '팀원' }))
+    .sort((a, b) => b.nx.u - a.nx.u || (a.nx.d || '9999').localeCompare(b.nx.d || '9999'));
+}
+// 팀장이면 이번 회차 기획서 마감과 냈는지(관리자 회차 표와 같은 계산 tpRounds). 점수·감점 말은 쓰지 않음
+function tmRound(recs, me){
+  const now = Date.now(), R = tpRounds(recs, now), row = R.rows.find(x => x.n === me); if(!row) return null;
+  const ymd = t => mtYmd(new Date(t - 1)), over = row.cells[1].k === 'over';
+  return { over, ymd: ymd(R.rounds[over ? 1 : 2]), done: !over && row.cells[2].k === 'ok' };
+}
+function tmRender(){
+  const el = document.getElementById('jjhTm'), me = tmName(), adm = !!(JJ_ME && JJ_ME.admin);
+  if(!JJ_ME) return;                                  // 누구인지 아직 모름
+  if(!me && !adm){ meSet('tm', null); return; }        // 이름 연결 전: 개인 칸이 연결을 안내
+  const as = adm ? `<label class="tm-as">관리자 미리보기<select id="tmAs"><option value="">홍보대사 고르기</option>${AMBASSADOR_ROSTER.slice().sort((a, b) => a.localeCompare(b, 'ko')).map(n => `<option${n === tmAs ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : '';
+  const wire = () => { const s = document.getElementById('tmAs'); if(s) s.onchange = () => { tmAs = s.value; tmAll = false; tmRender(); }; };
+  if(!tmRows){
+    if(!tmFail) return;
+    el.innerHTML = '<p class="sv-msg">팀콘 기획서를 불러오지 못했어요.</p><div class="pm-act"><button type="button" class="sv-save alt" id="tmRetry">다시 불러오기</button></div>';
+    document.getElementById('tmRetry').onclick = () => { tmFail = false; refreshOverview(); };
+    meSet('tm', { u:0 }); return;
+  }
+  if(!me){ el.innerHTML = as + '<p class="sv-msg">이름을 고르면 그 사람이 보는 팀콘 칸이 나와요.</p>'; wire(); meSet('tm', { u:0 }); return; }
+  const recs = tmRows.map(mapRowToRecord), mine = tmMine(recs, me), rd = tmRound(recs, me), need = rd && !rd.done, left = rd ? meDays(rd.ymd) : 0;
+  const top = mine[0], hot = need && (rd.over || left <= 1), useDue = need && (hot || !top || top.nx.u < 3);
+  // 2026-12-22 담당자 「팀장은 입력창, 팀원은 현재 팀콘 진행 상황」. 팀장 = 회차 표의 팀장이거나 진행 중인 기획서의 팀장
+  const lead = !!rd || mine.some(m => m.lead && !['completed', 'uploaded'].includes(m.r.status));
+  if(!adm) document.getElementById('jjhPlanCard').style.display = lead ? 'none' : '';   // 팀장은 팀콘 칸에서 쓰니 아래 「기획서 쓰기」 카드는 숨김
+  const row = (m, i) => { const at = TM_AT[m.r.status] ?? -1;
+    return `<button type="button" class="tm-row" data-i="${i}"><span class="x"><b>${esc(m.r.title || '제목 없음')}</b><span class="n">${esc(m.nx.x)}</span>`
+      + (at >= 0 ? `<span class="tm-st" aria-hidden="true">${TM_STEPS.map((t, k) => `<span class="${k < at || m.r.status === 'uploaded' ? 'done' : k === at ? 'cur' : ''}">${t}</span>`).join('')}</span><span class="me-h">지금 단계: ${TM_STEPS[at]}</span>` : '')
+      + `</span>${m.nx.n >= 0 ? `<span class="d${m.nx.n <= 1 ? ' hot' : ''}">${tmDay(m.nx.n)}</span>` : ''}</button>`; };
+  if(lead){
+    const dr = !adm && draftRead(), urgent = mine.filter(m => m.nx.u === 3), calm = mine.filter(m => m.nx.u !== 3);
+    el.innerHTML = as + `<h3 class="me-t">팀콘 기획서 쓰기</h3><p class="me-s">${!rd ? '어떤 콘텐츠인지 고르면 바로 시작해요.' : !need ? '이번 회차 기획서는 냈어요. 다음 기획서도 여기서 써요.' : rd.over ? esc(mtFmt(rd.ymd)) + ' 자정 마감이 지났어요. 아직 낼 수 있어요.' : esc(mtFmt(rd.ymd)) + ' 자정까지 내 주세요'}</p>`
+      + (dr ? '<div class="pm-act"><button type="button" class="sv-save" id="tmDraft">쓰던 기획서 이어 쓰기</button></div>' : '')
+      + `<p class="tm-q">어떤 콘텐츠예요?</p><div class="pm-weeks" id="tmPick" style="margin-top:8px">${SERIES_PICK.map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}<button type="button" data-s="">다른 콘텐츠</button></div>`
+      + (urgent.length ? `<div class="tm-list" style="margin-top:14px">${urgent.map(m => row(m, mine.indexOf(m))).join('')}</div>` : '')   // 오늘·내일 촬영, 반려처럼 급한 것은 팀장에게도 바로 보임
+      + (calm.length ? `<details class="pm-old lk" id="tmProg" style="margin-top:14px"${tmAll ? ' open' : ''}><summary>${urgent.length ? '다른 팀콘' : '내 팀콘'} 진행 상황 ${calm.length}개</summary><div class="tm-list">${calm.map(m => row(m, mine.indexOf(m))).join('')}</div></details>` : '');
+  }else{
+    const show = tmAll ? mine : mine.slice(0, 3);
+    el.innerHTML = as + (mine.length ? `<div class="tm-list">${show.map(row).join('')}</div>` + (mine.length > show.length ? `<button type="button" class="pm-a tm-more" id="tmMore">다른 팀콘 ${mine.length - show.length}개 보기</button>` : '') : '<p class="sv-msg">지금 하는 팀콘이 없어요.</p>');
+  }
+  wire();
+  el.querySelectorAll('.tm-row').forEach(b => b.onclick = () => { const r = mine[+b.dataset.i].r; detailFromAdmin = false; showView('status'); renderStatusDetail(r.id, r); window.scrollTo(0, 0); });
+  const on = (id, f) => { const b = document.getElementById(id); if(b) b.onclick = f; };
+  on('tmMore', () => { tmAll = true; tmRender(); });
+  const pg = document.getElementById('tmProg'); if(pg) pg.ontoggle = () => { tmAll = pg.open; };
+  on('tmDraft', () => { if(!document.getElementById('draftBanner')) draftBanner(); const g = document.querySelector('#draftBanner [data-a="go"]'); if(g) g.click(); });
+  const pick = document.getElementById('tmPick');
+  if(pick) pick.onclick = e => { // 콘텐츠를 고르면 팀장 이름이 채워진 채 기획서 다음 질문으로(아래 카드에서 이름을 누른 것과 같음)
+    const b = e.target.closest('[data-s]'); if(!b) return;
+    if(adm){ showToast('미리보기에서는 기획서를 쓰지 않아요'); return; }
+    const cta = document.getElementById('ctaBtn');
+    document.getElementById('in_name').value = me; data.name = me; lsSet(LAST_NAME_KEY, me); updateCta(); scheduleAutosave(); cta.click();
+    if(b.dataset.s){ const i = document.getElementById('f_series'); i.value = b.dataset.s; i.dispatchEvent(new Event('input', { bubbles:true })); if(stepValid(2)) cta.click(); }
+  };
+  meSet('tm', useDue ? { u: hot ? 3 : 2, dot:1 } : top ? { u:top.nx.u, dot: top.nx.u === 3 } : { u:0 });
+}
+function meWho(again){ if(again) JJ_ME_P = null; return jjWho().then(() => { if(!JJ_ME) meSet('tm', null); else tmRender(); meRender(); }); }
+document.addEventListener('jjroster', () => { if(tmRows) tmRender(); });
+setTimeout(() => { // 첫 화면에서 바로: 답이 오기 전에도 자리를 먼저 보여 줌
+  if(!memberToken()) return;
+  meRender(); pmLoad(); tmRender(); meWho();
+}, 0);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !pmEdit) pmLoad(); });
 
 // 행사 지원 조사 (2026-11-16 담당자 「기획서 프로그램에 연동시켜서 이메일로 누군지 매칭 시키고, 일정별로 가능 여부만 선택」)
 // 홈 카드에서 날짜마다 가능·불가만 고른다. 이름은 서버가 로그인 계정 → 「계정연결」로 정한다(Support.gs svList·svSave).
@@ -7498,11 +7896,28 @@ async function pcLoadPlans(week){
     if(pcLoadedWeek !== week || !r || !r.ok) return;
     pcPlans = {};
     (r.rows || []).forEach(x => { pcPlans[x.name] = x; });
+    // 홈에서 직접 넣은 기획(PcMine.gs, 2026-12-21)이 있으면 그것을 보여 줌
+    Object.entries(r.self || {}).forEach(([n, v]) => { pcPlans[n] = Object.assign({ name:n, self:true }, v); });
+    pcMuse(r);
     pcFolder = {};
     const okId = id => /^[\w-]{10,}$/.test(String(id || ''));
     Object.entries(r.folders || {}).forEach(([n, f]) => { if(f && okId(f.w)) pcFolder[n] = { id: String(f.w), week: true }; else if(f && okId(f.p)) pcFolder[n] = { id: String(f.p) }; });
     pcRenderList();
   }catch(e){}
+}
+// 뮤즈용 시트 단추: 전체 관리자만. 없으면 만들기, 있으면 열기 (2026-12-21)
+function pcMuse(r){
+  const el = document.getElementById('pcMuse');
+  if(!isFullAdmin() || r.muse === undefined){ el.hidden = true; return; }
+  el.hidden = false;
+  const url = safeUrl(r.muse);
+  el.innerHTML = url ? `<a class="pm-a" href="${esc(url)}" target="_blank" rel="noopener">뮤즈용 피드백 시트 열기</a>` : '<button type="button" class="mc-open">뮤즈용 피드백 시트 만들기</button>';
+  const b = el.querySelector('button');
+  if(b) b.onclick = async () => {
+    b.disabled = true; let j = null;
+    try{ j = await mcPost({ action:'pcMineSetup', tk: adminToken() }); }catch(e){}
+    if(j && j.ok) pcMuse({ muse: j.url }); else { b.disabled = false; showAlert('시트를 만들지 못했어요: ' + jjErrText(j || {})); }
+  };
 }
 function pcRenderList(){
   const el = document.getElementById('pcList');
@@ -7533,7 +7948,7 @@ function pcRenderList(){
     const plan = pcPlans[n];
     const open = plan && pcPlanOpen.has(n);
     const planUrl = plan ? safeUrl(plan.link) : '';
-    const planBox = open ? `<div class="pc-plan"><div class="pc-plan-box"><div class="pc-plan-title">${esc(plan.title)}</div>${planUrl ? `<a class="pc-plan-link" href="${esc(planUrl)}" target="_blank" rel="noopener">참고 릴스<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : '<span class="pc-plan-none">참고 릴스 없음</span>'}</div></div>` : '';
+    const planBox = open ? `<div class="pc-plan"><div class="pc-plan-box"><div class="pc-plan-title">${esc(plan.title)}</div>${planUrl ? `<a class="pc-plan-link" href="${esc(planUrl)}" target="_blank" rel="noopener">참고 릴스<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : '<span class="pc-plan-none">참고 릴스 없음</span>'}${plan.self ? `<div class="pc-self"><b>처음 낸 때 ${esc(String(plan.at || '').slice(5, 16))}${plan.ver > 1 ? ' · 고친 때 ' + esc(String(plan.upd || '').slice(5, 16)) : ''}</b>\n${plan.body ? esc(plan.body) + '\n\n' : ''}<b>${plan.fb ? '뮤즈 피드백 · ' + (plan.acked ? '본인 확인함' : '확인 전') : plan.prev ? '고친 뒤 새 피드백 전' : '피드백 전'}</b>${plan.fb || plan.prev ? '\n' + esc(plan.fb || plan.prev) : ''}</div>` : ''}</div></div>` : '';
     const planMore = plan ? `<button type="button" class="pc-plan-more" data-plan="${esc(n)}" aria-expanded="${open ? 'true' : 'false'}">기획<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : '';
     const fd = pcFolder[n];
     const nameTxt = fd ? `<a class="pc-name-link" href="https://drive.google.com/drive/folders/${encodeURIComponent(fd.id)}" target="_blank" rel="noopener" title="${esc(n)} ${fd.week ? '이 회차 갠콘 폴더' : '갠콘 폴더'} 열기">${n}</a>` : n;
@@ -9616,7 +10031,7 @@ function jjRosterApply(r){
   /* ── 내 기록: 로그인한 홍보대사 본인이 함께한 콘텐츠 수·조회수 (순위 없이) ── */
   let MINE = null;
   const MINE_SKIP = 'jjMineSkip_v1';
-  function showBest(){ $('jjhMine').style.display = 'none'; $('jjhBest').style.display = ''; }
+  function showBest(){ $('jjhMine').style.display = 'none'; }   // 2026-12-22 담당자 「지난 주 우수 홍보대사는 이제 빼자」: 1등 카드는 늘 숨김
   // 2026-11-06 담당자 「메인에서 내기록은 빼」: 연결된 사람은 1등 카드만. 이름 연결이 안 된 사람에겐 연결 입구로 남김(「내 성과」도 이 연결로 열림)
   function renderMine(d){
     if (!d || d.error || d.admin || (!d.pending && d.need !== 'name')){ showBest(); return; }
@@ -9639,7 +10054,7 @@ function jjRosterApply(r){
       ok.addEventListener('click', async e => { e.stopPropagation(); if (!pick) return;
         if (!confirm(pick + ' 님이 맞나요?\n고르면 바로 연결되고 내 기록이 열려요. 다른 사람 이름을 고르면 안 돼요.')) return;
         ok.disabled = true; ok.textContent = '요청 중…';
-        try { const r = await post({ action:'claimName', name: pick }); if (r && r.error){ alert(r.error); ok.disabled = false; ok.textContent = pick + '(으)로 연결'; return; } renderMine(r); }
+        try { const r = await post({ action:'claimName', name: pick }); if (r && r.error){ alert(r.error); ok.disabled = false; ok.textContent = pick + '(으)로 연결'; return; } renderMine(r); ME.tm = undefined; pmLoad(); meWho(true); }
         catch(err){ alert('연결하지 못했어요. 잠시 후 다시 해주세요.'); ok.disabled = false; ok.textContent = pick + '(으)로 연결'; } });
       body.querySelector('.skip').addEventListener('click', e => { e.stopPropagation(); try{ localStorage.setItem(MINE_SKIP, '1'); }catch(_){} showBest(); });
     }

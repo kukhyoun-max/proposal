@@ -564,6 +564,9 @@
   .pc-plan-more{display:inline-flex; align-items:center; gap:2px; margin-top:4px; padding:2px 0; border:0; background:none; font:inherit; font-size:12px; font-weight:700; color:var(--purple); cursor:pointer;}
   .pc-plan-more svg{width:12px; height:12px; transition:transform .15s ease;}
   .pc-btns{display:flex; flex-wrap:wrap; column-gap:10px;}
+  /* 펼치지 않아도 기획·피드백 상태가 보이게 (2026-12-24 담당자 「누가 뭘 쓰고 어떤 피드백이 나왔는지 관리자 탭에서」) */
+  #personalView .pc-plan-more.wait{color:#D93D3D;} :root[data-theme="dark"] #personalView .pc-plan-more.wait{color:#FF7A7A;}
+  .pc-allbar{display:flex; justify-content:flex-end; margin:0 0 8px;}
   a.pc-plan-more{text-decoration:none;}
   .pc-plan-more[aria-expanded="true"] svg{transform:rotate(180deg);}
   .pc-plan-more:focus-visible{outline:2px solid var(--purple); outline-offset:2px; border-radius:4px;}
@@ -7942,6 +7945,7 @@ function pcRenderList(){
   const missN = pcNames().filter(isMiss).length;
   const list = pcOnlyMissing ? pcNames().filter(isMiss) : pcNames();
   el.innerHTML = `<div class="miss-bar"><button class="miss-btn ${pcOnlyMissing?'on':''}" id="pcMissBtn">${pcOnlyMissing ? '전체 보기' : '미입력만 보기 (' + missN + ')'}</button></div>`
+    + (Object.keys(pcPlans).length ? `<div class="pc-allbar"><button type="button" class="miss-btn" id="pcAllBtn">${list.some(n => pcPlans[n] && !pcPlanOpen.has(n)) ? '기획·피드백 모두 펼치기' : '모두 접기'}</button></div>` : '')
     + (pcOnlyMissing && !list.length ? '<div class="miss-empty">모두 입력했어요</div>' : '') + list.map(n => {
     const s = pcState[n] || {};
     const pts = pcPts(s);
@@ -7950,7 +7954,8 @@ function pcRenderList(){
     const open = plan && pcPlanOpen.has(n);
     const planUrl = plan ? safeUrl(plan.link) : '';
     const planBox = open ? `<div class="pc-plan"><div class="pc-plan-box"><div class="pc-plan-title">${esc(plan.title)}</div>${planUrl ? `<a class="pc-plan-link" href="${esc(planUrl)}" target="_blank" rel="noopener">참고 릴스<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>` : '<span class="pc-plan-none">참고 릴스 없음</span>'}${plan.self ? `<div class="pc-self"><b>처음 낸 때 ${esc(String(plan.at || '').slice(5, 16))}${plan.ver > 1 ? ' · 고친 때 ' + esc(String(plan.upd || '').slice(5, 16)) : ''}</b>\n${plan.body ? esc(plan.body) + '\n\n' : ''}<b>${plan.fb ? '뮤즈 피드백 · ' + (plan.acked ? '본인 확인함' : '확인 전') : plan.prev ? '고친 뒤 새 피드백 전' : '피드백 전'}</b>${plan.fb || plan.prev ? '\n' + esc(plan.fb || plan.prev) : ''}</div>` : ''}</div></div>` : '';
-    const planMore = plan ? `<button type="button" class="pc-plan-more" data-plan="${esc(n)}" aria-expanded="${open ? 'true' : 'false'}">기획<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : '';
+    const pst = !plan ? '' : !plan.self ? '카톡 기획' : plan.fb ? (plan.acked ? '피드백 확인함' : '피드백 확인 전') : plan.prev ? '고침 · 대기' : '피드백 대기';
+    const planMore = plan ? `<button type="button" class="pc-plan-more${plan.self && plan.fb && !plan.acked ? ' wait' : ''}" data-plan="${esc(n)}" aria-expanded="${open ? 'true' : 'false'}">${pst}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : '';
     const fd = pcFolder[n];
     const nameTxt = fd ? `<a class="pc-name-link" href="https://drive.google.com/drive/folders/${encodeURIComponent(fd.id)}" target="_blank" rel="noopener" title="${esc(n)} ${fd.week ? '이 회차 갠콘 폴더' : '갠콘 폴더'} 열기">${n}</a>` : n;
     return `<div class="pc-row${open ? ' open' : ''}">
@@ -7962,6 +7967,8 @@ function pcRenderList(){
     </div>${planBox}`;
   }).join('');
   el.querySelectorAll('.pc-plan-more').forEach(b => b.addEventListener('click', ()=>{ const n = b.dataset.plan; if(pcPlanOpen.has(n)) pcPlanOpen.delete(n); else pcPlanOpen.add(n); pcRenderList(); }));
+  const allB = document.getElementById('pcAllBtn');
+  if(allB) allB.addEventListener('click', ()=>{ const has = list.filter(n => pcPlans[n]); if(has.some(n => !pcPlanOpen.has(n))) has.forEach(n => pcPlanOpen.add(n)); else has.forEach(n => pcPlanOpen.delete(n)); pcRenderList(); });
   document.getElementById('pcMissBtn').addEventListener('click', ()=>{ pcOnlyMissing = !pcOnlyMissing; pcRenderList(); });
   el.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', ()=>{
     const s = pcState[b.dataset.n] || (pcState[b.dataset.n] = {});

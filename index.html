@@ -366,6 +366,8 @@
   .sub-card .sub-detail{font-size:12.5px; color:var(--ink); margin:10px 0; padding-top:10px; border-top:1px solid var(--line); white-space:pre-wrap; line-height:1.6;}
   .sub-card .sub-actions, .qa-box .sub-actions{display:flex; gap:8px;}
   .sub-card .sub-actions{margin-top:12px;}  /* 2026-11-26 시나리오 칸과 붙지 않게, 위쪽 승인 버튼(sa-top)도 같은 간격 */
+  .sub-card .sub-actions .btn-detail{background:#F0F1F3; color:#333;}  /* 2026-12-26 자세히 보기를 버튼 줄로 */
+  :root[data-theme="dark"] .sub-card .sub-actions .btn-detail{background:#2A2D33; color:#E6E8EB;}
   .st-filter{display:flex; gap:6px; overflow-x:auto; margin:0 0 14px; padding-bottom:2px; scrollbar-width:none;}
   .st-filter::-webkit-scrollbar{display:none;}
   .st-filter button{flex:none; border:1px solid #DCDCDC; background:#fff; border-radius:16px; padding:6px 11px; font-size:12px; color:var(--ink-soft); cursor:pointer;}
@@ -2683,6 +2685,96 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
 .ts-nav button[aria-current="page"]{color:var(--ts-ink)}
 .ts-nav svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .ts-nav button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-4px; border-radius:12px}
+</style>
+<style id="tossAdmin">/* 관리자 화면 토스식 (2026-12-25 담당자 「관리자 메뉴도 디자인 바꿔야」 → 개인콘텐츠 시안 → 「응」 나머지 탭도).
+   범위: 기획서 관리·회의·개인콘텐츠·행사·불참 5개 탭. 홈의 --ts-* 색·22px 칸·파란 주 버튼을 쓰고, 배치·정보 양은 그대로.
+   선택자 :is(#adminView,…)는 id 우선순위라 앞의 흑백·어두운 화면 규칙보다 앞섬 */
+body:has(:is(#adminView,#meetingView,#personalView,#eventView,#absentView):not([style*="none"])),
+body:has(:is(#adminView,#meetingView,#personalView,#eventView,#absentView):not([style*="none"])) .admin-topbar{background:var(--ts-bg); border-bottom:0}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView).phone{background:var(--ts-bg); box-shadow:none; color:var(--ts-ink)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .topbar{background:transparent; border:0}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .adm-h{font-size:24px; letter-spacing:-.5px; color:var(--ts-ink)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .reset-link{color:var(--ts-sub); font-size:14px; text-decoration:none}
+/* 메뉴 칸·안쪽 칸(행사/요청사항…): 홈 개인/팀콘 칸과 같은 회색 줄 + 흰 선택 칸 */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-tabs,.sc-seg){background:var(--ts-track); border-radius:14px; padding:4px; gap:2px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-tabs,.sc-seg) button{min-height:38px; border:0; border-radius:11px; color:var(--ts-sub); font-size:14px; padding:0 12px; background:transparent}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-tabs,.sc-seg) button.on{background:var(--ts-card); color:var(--ts-ink); box-shadow:0 1px 4px rgba(0,0,0,.08)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .content > p:first-child{color:var(--ts-faint) !important; font-size:13px !important; line-height:1.6}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-tools span{color:var(--ts-sub); font-size:13.5px}
+/* 작은 버튼: 회색 바탕 위는 흰 알약, 흰 칸 안은 회색 알약 (테두리 없음) */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-off,.mt-quick){background:var(--ts-card); border:0 !important; border-radius:10px; color:var(--ts-sub); font-weight:700; min-height:36px; padding:0 14px; font-size:13.5px; display:inline-flex; align-items:center}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.miss-btn,.ab-btn){background:var(--ts-fill); border:0; border-radius:10px; color:var(--ts-sub); font-weight:700; min-height:34px; padding:0 12px; font-size:13px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .ab-btn.go{background:var(--ts-blue-l); color:var(--ts-blue-t)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-date input{background:var(--ts-card); border:0; border-radius:12px; min-height:44px; color:var(--ts-ink)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .toggle-detail{color:var(--ts-sub); font-size:13.5px; font-weight:700; padding:6px 2px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mc-open{background:var(--ts-blue); color:#fff; border:0; border-radius:16px; min-height:52px}
+/* 흰 칸: 명단·카드는 홈과 같은 22px 모서리, 테두리 없음 */
+:is(#meetingView #mtList, #personalView #pcList){background:var(--ts-card); border-radius:22px; padding:16px 18px 6px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.sub-card,.ab-card,.ev-card){background:var(--ts-card); border:0; border-radius:22px; padding:18px 18px; margin-bottom:12px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-row,.pc-row,.ab-row){border-color:var(--ts-line)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.mt-name,.pc-name,.sub-title,.ab-title){color:var(--ts-ink)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .sub-card .sub-title{font-size:17px; letter-spacing:-.3px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.sub-meta,.ev-meta){color:var(--ts-sub) !important}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .ev-miss{color:var(--ts-red) !important}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .st-force{border-top-color:var(--ts-line); color:var(--ts-faint)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .st-force select{background:var(--ts-fill); border:0; border-radius:10px; color:var(--ts-ink); min-height:34px}
+/* 상태 표시 알약: 승인 대기만 파랑으로 눈에 띄게, 나머지는 회색 */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.status-pill,.ab-pill){background:var(--ts-fill); color:var(--ts-sub); border-radius:8px; padding:4px 9px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .status-pill.pending{background:var(--ts-blue-l); color:var(--ts-blue-t)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .ab-pill.no{background:#FFE1E4; color:#C2202F}
+:root[data-theme="dark"] :is(#adminView,#meetingView,#personalView,#eventView,#absentView) .ab-pill.no{background:#4A2328; color:#FF9AA2}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .st-filter button{background:var(--ts-card); border:0; border-radius:10px; color:var(--ts-sub); min-height:34px; font-weight:700}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .st-filter button.on{background:var(--ts-ink); color:var(--ts-card)}
+/* 승인·반려 버튼 */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .btn-approve{background:var(--ts-blue); color:#fff; border-radius:12px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .btn-reject{background:var(--ts-fill); color:var(--ts-sub); border:0 !important; border-radius:12px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .sub-card .sub-actions .btn-detail{background:var(--ts-fill); color:var(--ts-ink); border-radius:12px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .qa-open{background:var(--ts-card); border:0; border-radius:22px; color:var(--ts-blue-t); padding:16px 18px; text-align:left}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .qa-open small{color:var(--ts-faint)}
+/* 출결·제출 칸: 회색 줄, 고른 값만 색 (출석·제출 파랑 / 지각 주황 / 불참·미제출 빨강 / 사유 있는 불참 회색) */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg,.mt-btns){border:0; border-radius:12px; background:var(--ts-fill); padding:3px; gap:3px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg,.mt-btns) button, :is(#adminView,#meetingView,#personalView,#eventView,#absentView) .seg button:first-child{border:0; border-radius:9px; background:transparent; color:var(--ts-faint); font-size:13px; min-height:32px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg button.on[data-v="제출"],.mt-btns button.on:is([data-st="출석"],[data-st="제출"])){background:var(--ts-blue); color:#fff; box-shadow:none}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg button.on[data-v="지각"],.mt-btns button.on:is([data-st="지각"],[data-st="지연제출"])){background:#FFE9D2; color:#A34F00; box-shadow:none}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg button.on[data-v="미제출"],.mt-btns button.on:is([data-st="불참"],[data-st="무단불참"],[data-st="미제출"])){background:#FFE1E4; color:#C2202F; box-shadow:none}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-btns button.on[data-st="사유불참"]{background:var(--ts-card); color:var(--ts-ink); box-shadow:0 1px 4px rgba(0,0,0,.08)}
+:root[data-theme="dark"] :is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg button.on[data-v="지각"],.mt-btns button.on:is([data-st="지각"],[data-st="지연제출"])){background:#4A3220; color:#FFC48A}
+:root[data-theme="dark"] :is(#adminView,#meetingView,#personalView,#eventView,#absentView) :is(.seg button.on[data-v="미제출"],.mt-btns button.on:is([data-st="불참"],[data-st="무단불참"],[data-st="미제출"])){background:#4A2328; color:#FF9AA2}
+/* 개인콘텐츠 전용 */
+#personalView .mt-off{background:var(--ts-card)}
+#personalView .pc-head{margin:6px 0 12px}
+#personalView .pc-allbar{padding-bottom:14px; margin:0; border-bottom:1px solid var(--ts-line)}
+#personalView .pc-who{color:var(--ts-sub); font-size:13.5px; line-height:1.55}
+#personalView .pc-who b{display:inline-block; font-size:19px; letter-spacing:-.4px; color:var(--ts-ink); margin-bottom:2px}
+#personalView .pc-row{padding:14px 0}
+#personalView .pc-row.open, #personalView .pc-row:last-of-type{border-bottom:0}
+#personalView .pc-name{font-size:16px}
+#personalView .pc-name small{color:var(--ts-faint)}
+#personalView .pc-name small.neg{color:var(--ts-red)}
+#personalView .pc-plan-more{color:var(--ts-sub)}
+#personalView .pc-plan-more.wait{color:var(--ts-red)}
+#personalView .pc-lab{color:var(--ts-faint)}
+#personalView .pc-plan{border-bottom:1px solid var(--ts-line); padding-bottom:14px; margin-bottom:0}
+#personalView .pc-plan-box{background:var(--ts-fill2); border-radius:14px; padding:14px 16px; color:var(--ts-ink)}
+:root[data-theme="dark"] #personalView .pc-plan-box{background:var(--ts-fill)}
+#personalView .pc-plan-title{color:var(--ts-ink)}
+#personalView .pc-plan-link{background:var(--ts-card); border:0; border-radius:10px; color:var(--ts-sub)}
+/* 회의 전용 */
+#meetingView .mt-row{padding:12px 0}
+#meetingView .mt-row:last-child{border-bottom:0}
+#meetingView .mt-name{font-size:16px; min-width:44px}
+#meetingView .mt-btns button{padding:0 6px; font-size:12.5px}
+/* 누적 현황 표: 흰 칸 */
+:is(#meetingView #mtSummary, #personalView #pcSummary, #eventView #evSummary):not(:empty){background:var(--ts-card); border-radius:22px; padding:6px 18px 10px; margin-top:10px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-sum :is(th,td){border-color:var(--ts-line)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-sum th{color:var(--ts-faint)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-sum td{color:var(--ts-ink)}
+/* 저장: 홈 보내기와 같은 파란 버튼 */
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-save{background:var(--ts-blue); color:#fff; border:0; border-radius:16px; min-height:56px; font-size:16px; margin-top:14px}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-save:disabled{background:var(--ts-track); color:var(--ts-faint)}
+:is(#adminView,#meetingView,#personalView,#eventView,#absentView) .mt-cancelled{background:var(--ts-card); border-radius:22px; color:var(--ts-sub)}
+/* PC 넓은 화면: 칸이 끝까지 늘어나지 않게 */
+@media (min-width:700px){ #personalView .pc-name{width:150px; flex-basis:150px} #personalView .pc-lines{max-width:440px} #meetingView .mt-btns{min-width:420px} #meetingView .mt-btns button{flex:1} }
 </style>
 </head>
 <body>
@@ -7028,7 +7120,7 @@ function renderAdminList(items){
     const when = fmtDateTime(rec.submittedAt);
     let actions = '';
     if(rec.status === 'pending'){
-      actions = `<div class="sub-actions"><button class="btn-reject" data-reject="${esc(key)}">반려</button><button class="btn-approve" data-approve="${esc(key)}">승인</button></div>`;
+      actions = '';  /* 2026-12-26 반려·승인은 위쪽 자세히 보기 줄로 옮김 */
     }else if(rec.status === 'approved'){
       actions = `<div class="sub-actions"><button class="btn-approve" data-start-filming="${esc(key)}">촬영 시작</button></div>`;
     }else if(rec.status === 'filming'){
@@ -7043,11 +7135,11 @@ function renderAdminList(items){
       <div class="sub-card${rec.status==='dropped' ? ' is-dropped' : ''}" data-key="${esc(key)}">
         <div class="sub-card-top">
           <span style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><span class="status-pill ${esc(rec.status)}">${esc(STATUS_LABELS[rec.status]||rec.status)}</span>${delayBadge(rec)}</span>
-          <span style="display:flex; gap:12px;"><button class="toggle-detail" data-edit="${esc(key)}">수정</button><button class="toggle-detail" data-toggle="${esc(key)}">자세히 보기</button><button class="toggle-detail" data-del="${esc(key)}" style="color:#727272;">삭제</button></span>
+          <span style="display:flex; gap:12px;"><button class="toggle-detail" data-edit="${esc(key)}">수정</button><button class="toggle-detail" data-del="${esc(key)}" style="color:#727272;">삭제</button></span>
         </div>
         <p class="sub-title">${esc(rec.title||'(제목 없음)')}</p>
         ${subMeta(rec, catLabel, when)}
-        ${rec.status === 'pending' ? `<div class="sub-actions sa-top"><button class="btn-approve" data-approve="${esc(key)}">승인</button></div>` : ''}
+        <div class="sub-actions sa-top"><button class="btn-detail" data-toggle="${esc(key)}">자세히 보기</button>${rec.status === 'pending' ? `<button class="btn-reject" data-reject="${esc(key)}">반려</button><button class="btn-approve" data-approve="${esc(key)}">승인</button>` : ''}</div>
         ${rec.status === 'pending' ? `<div class="ia-box" data-ia="${esc(key)}" hidden></div>` : ''}
         <div class="sub-detail" id="detail-${esc(key)}" style="display:none; white-space:normal; padding:0; border:none; margin:10px 0 0;">${buildDocCardHTML(rec)}</div>
         ${actions}

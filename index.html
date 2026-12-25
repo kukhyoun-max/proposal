@@ -2592,12 +2592,33 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
 #panel1 .me-tabs button[aria-selected="true"]{background:var(--ts-card); color:var(--ts-ink); box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #panel1 .me-tabs button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-2px}
 #panel1 .me-tabs i, #panel1 .me-tabs button[aria-selected="true"] i{width:6px; height:6px; background:var(--ts-red); vertical-align:4px}
+/* 홈 「지금 할 일」 카드 (2026-12-25) */
+#panel1 .me-tabs[hidden], #panel1 .me-sum[hidden]{display:none}
+#panel1 #jjhMe{background:none; padding:0; border:0; display:flex; flex-direction:column}
+#panel1 .me-hi{font-size:24px; font-weight:700; letter-spacing:-.5px; line-height:1.3; color:var(--ts-ink); margin:4px 4px 14px; order:-1}
+#panel1 .me-hi b{color:var(--ts-blue-t); font-weight:700}
+#panel1 .me-sec{background:var(--ts-card); border-radius:22px; padding:22px 20px; margin:0 0 12px}
+#panel1 .me-sec.fold{padding:0}
+#panel1 .me-sum{display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:16px 18px; border:0; border-radius:22px; background:none; color:var(--ts-ink); font:inherit; text-align:left; cursor:pointer}
+#panel1 .me-sum .t{flex:1; min-width:0} #panel1 .me-sum b{display:block; font-size:16px; font-weight:700} #panel1 .me-sum small{display:block; font-size:13px; color:var(--ts-faint)}
+#panel1 .me-sum .arr{color:var(--ts-faint); font-size:20px}
+#panel1 .me-sum:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-2px}
+#panel1 .me-next{order:9; text-align:center; color:var(--ts-faint); font-size:14px; margin:4px 0}
+#panel1 .me-more{order:10; align-self:center; border:0; background:none; color:var(--ts-sub); font:inherit; font-size:14px; text-decoration:underline; min-height:44px; padding:0 12px; cursor:pointer}
+#panel1 .pm-vid{margin-top:14px; padding:14px; border-radius:14px; background:var(--ts-fill); font-size:15px; color:var(--ts-ink)}
+#panel1 .pm-vid b{display:block; font-weight:600}
+#panel1 .pm-vid small{display:block; color:var(--ts-faint); font-size:13px; margin-top:2px}
+#panel1 .pm-vid .pm-a{display:inline-flex; align-items:center; min-height:44px; font-weight:700}
+.mc-card.mc-in{position:static; max-width:none; margin:0 0 12px; box-shadow:none}
+#panel1 .mc-card.mc-in{background:var(--ts-card); border:0; border-radius:22px; padding:20px}
+#equipView #jjhSchedule{margin:0 0 16px}
 /* 큰 한 문장 + 3D 아이콘 (상태마다 아이콘만 바뀜, 글·기능은 그대로) */
 #panel1 .me-t{font-size:24px; font-weight:700; line-height:1.36; letter-spacing:-.8px; color:var(--ts-ink); margin:0; min-height:58px; padding-right:70px;
   background:url(i3d/memo.webp) right top / 58px 58px no-repeat}
 #panel1 #jjhPc:has(.pm-fb.new) .me-t{background-image:url(i3d/party_popper.webp)}
 #panel1 #jjhPc:has(.pm-fb:not(.new)) .me-t, #panel1 #jjhPc:not(:has(form)):not(:has(.pm-fb)) .me-t{background-image:url(i3d/speech_balloon.webp)}
 #panel1 #jjhTm .me-t{background-image:url(i3d/clapper_board.webp)}
+#panel1 #jjhVd .me-t{background-image:url(i3d/alarm_clock.webp)}
 #panel1 .me-s{font-size:15px; color:var(--ts-sub); margin:4px 0 0; line-height:1.5}
 #panel1 #pmSub{display:inline-block; margin-top:8px; padding:4px 9px; border-radius:8px; background:var(--ts-blue-l); color:var(--ts-blue-t); font-size:14px; font-weight:700}
 #panel1 .sv-t{font-size:22px; font-weight:700; letter-spacing:-.6px; color:var(--ts-ink)}
@@ -2724,11 +2745,15 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
         <section class="ld-banner" id="jjhLead" aria-live="polite" style="display:none"></section>
         <section class="jjh-card sv-card" id="jjhSv" aria-label="행사 지원 조사" style="display:none"></section>
         <section class="jjh-card sv-card" id="jjhMe" aria-label="내 콘텐츠" style="display:none">
-          <h2 class="me-h" id="meHi">내 콘텐츠</h2>
-          <div class="me-tabs" id="meTabs" role="tablist" aria-label="개인·팀콘 고르기"></div>
-          <p class="sv-msg" id="meLoad" role="status">불러오는 중이에요.</p>
-          <div id="jjhPc" role="tabpanel" aria-labelledby="meTab_pc" hidden></div>
-          <div id="jjhTm" role="tabpanel" aria-labelledby="meTab_tm" hidden></div>
+          <!-- 2026-12-25 담당자 「메인에 그때 시기에 맞는 게 뜨게」: 개인·팀콘 탭 대신 할 일 카드를 급한 순서로, 맨 위 카드만 펼침 -->
+          <h2 class="me-hi" id="meHi">할 일</h2>
+          <div class="me-tabs" id="meTabs" hidden></div>
+          <p class="sv-msg me-sec" id="meLoad" role="status">불러오는 중이에요.</p>
+          <div class="me-sec" id="meSec_pc" hidden><button type="button" class="me-sum" id="meSum_pc" aria-expanded="false" aria-controls="jjhPc" hidden></button><div id="jjhPc" hidden></div></div>
+          <div class="me-sec" id="meSec_vd" hidden><button type="button" class="me-sum" id="meSum_vd" aria-expanded="false" aria-controls="jjhVd" hidden></button><div id="jjhVd" hidden></div></div>
+          <div class="me-sec" id="meSec_tm" hidden><button type="button" class="me-sum" id="meSum_tm" aria-expanded="false" aria-controls="jjhTm" hidden></button><div id="jjhTm" hidden></div></div>
+          <p class="me-next" id="meNext" hidden></p>
+          <button type="button" class="me-more" id="meNewPlan" hidden>팀콘 기획서 새로 쓰기</button>
         </section>
         <div class="jjh-card jjh-mine" id="jjhMine" role="group" aria-label="내 이름 연결" style="display:none">
           <div class="k"><span id="jjhMineMon">이번 달</span> 내 기록 <span class="go" id="jjhMineGo" style="display:none">›</span></div>
@@ -3447,7 +3472,10 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
   <button class="act" id="jjhEvClose" type="button">닫기</button>
 </div>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>// 캡처 도구(html2canvas)는 이미지 저장을 누를 때만 받는다(2026-12-25 홈 로딩 줄이기)
+var h2cP = null;
+function loadH2C(){ if(window.html2canvas) return Promise.resolve(); return h2cP || (h2cP = new Promise(function(ok, no){ var t = document.createElement('script'); t.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; t.onload = ok; t.onerror = function(){ h2cP = null; no(new Error('h2c')); }; document.head.appendChild(t); })); }
+</script>
 
 <script>
 // XSS 방지 (2026-10-16): 화면(innerHTML)에 넣는 학생 입력·시트 값은 esc(), href에 넣는 URL은 safeUrl() 후 esc()
@@ -5085,7 +5113,7 @@ document.getElementById('btnSaveImage').addEventListener('click', ()=>{
   const btn = document.getElementById('btnSaveImage');
   const original = btn.textContent;
   btn.textContent='저장 중...';
-  html2canvas(document.getElementById('finalDoc'), {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }}).then(canvas=>{
+  loadH2C().then(() => html2canvas(document.getElementById('finalDoc'), {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }})).then(canvas=>{
     const link = document.createElement('a');
     link.download = (data.title || '기획서') + '.png';
     link.href = canvas.toDataURL('image/png');
@@ -5529,9 +5557,16 @@ function mcArt(kind, dist){
     <circle class="fill" cx="32" cy="32" r="22"/><circle class="me go" cx="32" cy="32" r="5"/>
     <path class="tick" d="M22.5 32.5 l6.5 6.5 l12.5 -12.5"/></svg>`;
 }
+let mcHideT = 0;
 function mcShow(title, msg, retry, kind, dist){
   let el = document.getElementById('mcCard');
-  if(!el){ el = document.createElement('div'); el.id = 'mcCard'; el.className = 'mc-card'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  if(!el){ el = document.createElement('div'); el.id = 'mcCard'; el.className = 'mc-card'; el.setAttribute('role', 'status'); }
+  // 2026-12-25 「지금 할 일」: 홈이 보이면 홈 맨 위 카드로, 다른 화면이면 지금처럼 아래에 띄움
+  const fv = document.getElementById('formView'), p1 = document.getElementById('panel1'), hm = document.getElementById('jjhHome');
+  const inHome = !!(hm && fv && fv.style.display !== 'none' && p1 && p1.classList.contains('active'));
+  el.classList.toggle('mc-in', inHome);
+  if(inHome){ if(hm.firstElementChild !== el) hm.prepend(el); } else if(el.parentNode !== document.body) document.body.appendChild(el);
+  clearTimeout(mcHideT); if(inHome && ['ok', 'late', 'done'].includes(kind)) mcHideT = setTimeout(() => { if(el.isConnected && !el.contains(document.activeElement)) el.remove(); }, 8000);
   el.classList.remove('mc-pop'); if(kind === 'ok' || kind === 'late'){ void el.offsetWidth; el.classList.add('mc-pop'); }
   el.innerHTML = `<div class="mc-row">${mcArt(kind || 'off', dist)}<div class="mc-text"><div class="mc-title">${esc(title)}</div><div>${esc(msg)}</div></div></div><div class="mc-btns">`
     + (retry ? '<button type="button" class="mc-main" data-mc="retry">다시 확인</button>' : '') + '<button type="button" data-mc="close">닫기</button></div>';
@@ -5749,6 +5784,7 @@ function pmTabs(){
 }
 function pmRender(){
   const el = document.getElementById('jjhPc'), d = pmData;
+  vdRender();
   if(!d || (d.exempt && !(d.items || []).length)){ meSet('pc', null); return; }
   meSet('pc', pmTab());
   if(d.need === 'name'){
@@ -5799,11 +5835,38 @@ function pmRender(){
   }
 }
 // 「개인」 칸이 얼마나 급한지(u)와 점(dot): 확인 안 한 피드백 → 아직 안 낸 기획(이번 회차) → 기다림
+// 2026-12-25: 영상 올리기(서버가 cs를 보낼 때만, 예전 서버면 건너뜀)와 한 줄 요약(s·n), 다음 마감(nd·nt)을 더함
 function pmTab(){
-  const d = pmData; if(d.need === 'name') return { u:1 };
-  if((d.items || []).some(pmNew)) return { u:3, dot:1 };
-  if(!(d.weeks || []).length || d.items.some(i => i.week === d.def)) return { u:0 };
-  return { u: meDays(d.def) <= 2 ? 3 : 2, dot:1 };
+  const d = pmData; if(d.need === 'name') return { u:1, s:'갠콘', n:'먼저 내 이름을 연결해 주세요' };
+  const items = d.items || [], todo = (d.weeks || []).map(w => w.week).filter(w => !items.some(i => i.week === w)).sort();
+  const nx = todo.length ? { nd: todo[0], nt: mtFmt(todo[0]) + ' 16시 갠콘 기획' } : {};
+  const fb = items.find(pmNew);
+  if(fb) return Object.assign({ u:3, dot:1, f:1, due: mtYmd(new Date(Date.now() + 864e5)), s:'갠콘 피드백이 왔어요', n: fb.title }, nx);
+  if((d.weeks || []).length && d.def && !items.some(i => i.week === d.def)) return Object.assign({ u: meDays(d.def) <= 2 ? 3 : 2, dot:1, due: d.def, s:'갠콘 기획 쓰기', n: meDays(d.def) < 0 ? mtFmt(d.def) + ' 마감이 지났어요' : (meDays(d.def) === 0 ? '오늘' : mtFmt(d.def)) + ' 16시까지' });
+  const x = items.filter(i => i.week === d.def)[0];
+  return Object.assign({ u:0, s: x ? '갠콘 기획을 보냈어요' : '갠콘', n: x ? (x.fb ? '피드백도 확인했어요' : '피드백을 기다리고 있어요') : '' }, nx);
+}
+// 아직 영상이 안 들어온 회차 중 마감(월 23:59)이 안 지난 가장 이른 것
+function pmVid(){
+  return ((pmData && pmData.items) || []).filter(i => i.cs === 0 && i.due && meDays(i.due) >= 0).sort((a, b) => a.due.localeCompare(b.due))[0] || null;
+}
+// 영상 안내: 올릴 곳(내 갠콘 폴더, 캐시에 없으면 갠콘 최상위 폴더)과 마감. 올리면 갠콘 폴더 자동 체크가 콘텐츠 칸을 채워 사라짐
+// 갠콘 영상 카드(2026-12-25): 아직 영상이 안 들어온 회차 중 마감(월 23:59)이 가장 이른 것. 예전 서버(cs 없음)면 카드 없음
+function vdRender(){
+  const v = pmData && !pmData.need ? pmVid() : null, el = document.getElementById('jjhVd');
+  if(!v){ el.innerHTML = ''; ME.vd = null; return; }
+  const left = meDays(v.due);
+  el.innerHTML = `<h3 class="me-t vd-t">갠콘 영상 올리기</h3><p class="me-s">${esc(v.title || '')}</p>${pmVidBox(v)}`;
+  ME.vd = { u: left <= 1 ? 3 : 2, dot:1, due: v.due, s:'갠콘 영상 올리기', n: (left === 0 ? '오늘' : left === 1 ? '내일' : mtFmt(v.due)) + ' 23:59까지 · ' + (v.title || '') };
+}
+function pmVidBox(x){
+  if(!x || x.cs === undefined) return '';
+  if(x.cs) return '<p class="me-s" style="margin-top:12px">영상도 올라왔어요.</p>';
+  if(!x.due || meDays(x.due) < 0) return '';
+  const fd = (pmData.folder || {})[x.week], id = fd && /^[\w-]{10,}$/.test(fd.id) ? fd.id : '';
+  return `<div class="pm-vid"><b>영상은 ${meDays(x.due) === 0 ? '오늘' : esc(mtFmt(x.due))} 23:59까지 ${fd && fd.mine ? '내 갠콘 폴더' : '갠콘 폴더의 내 폴더'}에 올려요</b>`
+    + (id ? `<a class="pm-a" href="https://drive.google.com/drive/folders/${id}" target="_blank" rel="noopener">${fd.mine ? '내 폴더 열기' : '갠콘 폴더 열기'}</a>` : '')
+    + '<small>올리면 잠시 뒤 확인돼요.</small></div>';
 }
 function pmFail(t){ pmMsg = t; const m = document.getElementById('pmMsg'); if(m){ m.textContent = t; m.hidden = false; } }
 async function pmSend(body, btn, done){
@@ -5828,32 +5891,62 @@ async function pmSend(body, btn, done){
 // ───── 첫 화면 「개인 | 팀콘」 두 칸 (2026-12-21 담당자 「첫 화면 자체를 개인/팀콘에 맞춤으로」) ─────
 // 칸에는 이름과 할 일 점만, 고른 칸의 내용만 아래에 열린다(같은 날 「복잡해」로 줄임). 처음 열리는 칸은 더 급한 쪽(u가 큰 쪽, 같으면 개인). 한 번 정해지면 저절로 바뀌지 않음
 // ME[k]: undefined = 불러오는 중, null = 이 사람에게 없는 칸, { u 급한 정도 0~3, dot 할 일 있음 }
-const ME = {}, ME_NAME = { pc:'개인', tm:'팀콘' };
-let mePick = '', meWait = 0;
+// 2026-12-25 담당자 「메인에 그때 시기에 맞는 게 뜨게」: 두 칸을 탭이 아니라 카드로 쌓고 급한 순서(u 큰 쪽, 같으면 갠콘)로 놓는다.
+// 맨 위 카드만 펼치고 나머지는 한 줄(s 제목·n 설명). 쓰는 중이거나 카드 안에 포커스가 있으면 순서를 바꾸지 않는다(CSS order만 바꿔 글·포커스 유지)
+// ME[k]: undefined = 불러오는 중, null = 이 사람에게 없는 칸, { u 급한 정도 0~3, dot 할 일, c 할 일 수, due 마감일, f 피드백·반려, s, n, nd 다음 마감일, nt 다음 마감 글 }
+// 순서(2026-12-25): 지났거나 오늘 마감 → 피드백·반려 → 마감 빠른 순 → 할 일 없는 카드. 같으면 갠콘 → 영상 → 팀콘
+function meKey(k){ const v = ME[k]; return [!v.dot ? 3 : v.due && meDays(v.due) <= 0 ? 0 : v.f ? 1 : 2, v.due || '9999-12-31', ME_KS.indexOf(k)]; }
+function meCmp(a, b){ const x = meKey(a), y = meKey(b); return x[0] - y[0] || x[1].localeCompare(y[1]) || x[2] - y[2]; }
+const ME = {}, ME_NAME = { pc:'갠콘', tm:'팀콘', vd:'갠콘 영상' }, ME_KS = ['pc', 'vd', 'tm'], ME_PAN = { pc:'jjhPc', tm:'jjhTm', vd:'jjhVd' };
+let mePick = '', meWait = 0, meOrd = [], meNewOpen = false, meIsLead = false, meHid = false, meScMoved = false;
+const meOpen = {};
 const meDays = ymd => Math.round((new Date(ymd + 'T00:00:00') - new Date(mtYmd(new Date()) + 'T00:00:00')) / 864e5);
 function meSet(k, v){ ME[k] = v; meRender(); }
 function meRender(){
-  const ks = ['pc', 'tm'].filter(k => ME[k] !== null), box = document.getElementById('jjhMe');
+  const ks = ME_KS.filter(k => ME[k] !== null && !(k === 'vd' && ME[k] === undefined)), box = document.getElementById('jjhMe');
+  meExtra();
   if(!memberToken() || !ks.length){ box.style.display = 'none'; return; }
   box.style.display = '';
-  const ready = ks.filter(k => ME[k]);
-  if(!ks.includes(mePick)) mePick = '';
-  if(!mePick && ready.length){ // 두 칸이 다 오거나, 하나만 온 채 1.2초가 지나면 처음 열 칸을 정함
-    if(ready.length === ks.length || meWait === 2) mePick = ready.sort((a, b) => ME[b].u - ME[a].u || (a === 'pc' ? -1 : 1))[0];
+  const ready = ks.filter(k => ME[k]), ord = ready.slice().sort(meCmp);
+  const hold = box.contains(document.activeElement) || pmTyping();
+  meOrd = hold ? meOrd.filter(k => ord.includes(k)).concat(ord.filter(k => !meOrd.includes(k))) : ord;
+  if(!mePick && ready.length){ // 두 칸이 다 오거나, 하나만 온 채 1.2초가 지나면 보여 줌
+    if(ks.filter(k => k !== 'vd').every(k => ME[k]) || meWait === 2) mePick = meOrd[0];
     else if(!meWait){ meWait = 1; setTimeout(() => { meWait = 2; meRender(); }, 1200); }
   }
-  const tabs = document.getElementById('meTabs'), had = tabs.contains(document.activeElement);
-  tabs.innerHTML = ks.map(k => { const v = ME[k] || {}, on = k === mePick;
-    return `<button type="button" role="tab" id="meTab_${k}" data-k="${k}" aria-controls="${k === 'pc' ? 'jjhPc' : 'jjhTm'}" aria-selected="${on}" tabindex="${on || (!mePick && k === ks[0]) ? 0 : -1}">${ME_NAME[k]}${v.dot ? '<i role="img" aria-label="할 일 있음"></i>' : ''}</button>`; }).join('');
-  if(had && mePick) document.getElementById('meTab_' + mePick).focus();
-  document.getElementById('meLoad').hidden = !!(mePick && ME[mePick]);
-  document.getElementById('jjhPc').hidden = mePick !== 'pc'; document.getElementById('jjhTm').hidden = mePick !== 'tm';
+  let dots = 0;
+  ME_KS.forEach(k => {
+    const sec = document.getElementById('meSec_' + k), sum = document.getElementById('meSum_' + k), pan = document.getElementById(ME_PAN[k]), v = ME[k];
+    const show = !!(v && mePick && meOrd.includes(k)); sec.hidden = !show; if(!show){ pan.hidden = true; return; }
+    if(v.dot) dots += v.c || 1;
+    const open = k === meOrd[0] || !!meOpen[k];
+    if(open) meOpen[k] = true;   // 한 번 펼친 카드는 순서가 바뀌어도 펼친 채로(보낸 직후 접히지 않게)
+    sec.style.order = meOrd.indexOf(k) + 1; sec.classList.toggle('fold', !open);
+    pan.hidden = !open; sum.hidden = open; sum.setAttribute('aria-expanded', open);
+    if(!open) sum.innerHTML = `<span class="t"><b>${esc(v.s || ME_NAME[k])}</b>${v.n ? `<small>${esc(v.n)}</small>` : ''}</span><span class="arr" aria-hidden="true">›</span>`;
+  });
+  document.getElementById('meLoad').hidden = !!mePick;
+  document.getElementById('meHi').innerHTML = !mePick ? '할 일' : dots ? `할 일 <b>${dots}개</b>` : '지금 급한 일은 없어요';
+  const c = ks.map(k => ME[k]).filter(v => v && v.nd && meDays(v.nd) >= 0).sort((a, b) => a.nd.localeCompare(b.nd))[0], nx = document.getElementById('meNext');
+  nx.hidden = !(mePick && !dots && c); nx.textContent = c ? '다음 마감 · ' + c.nt : '';
 }
-document.getElementById('meTabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if(b){ mePick = b.dataset.k; meRender(); } });
-document.getElementById('meTabs').addEventListener('keydown', e => {
-  if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  const o = [...e.currentTarget.children].find(b => b.dataset.k !== mePick); if(o){ e.preventDefault(); mePick = o.dataset.k; meRender(); }
-});
+// 홍보대사 홈에서는 「이번 기획, 팀장은 누구?」(기획서 쓰기 첫 단계)와 7일 일정을 내리고, 기획서 쓰기는 맨 아래 한 줄로만. 관리자 화면은 그대로
+function meExtra(){
+  const card = document.getElementById('jjhPlanCard'), np = document.getElementById('meNewPlan');
+  const stu = !!memberToken() && !(JJ_ME && JJ_ME.admin), ov = document.querySelector('#panel1 .overview-wrap');
+  if(!stu){ np.hidden = true; if(meHid){ meHid = false; card.style.display = ''; if(ov) ov.style.display = ''; } return; }
+  meHid = true;
+  if(JJ_ME && JJ_ME.name && !meScMoved){ meScMoved = true; const sc = document.getElementById('jjhSchedule'), to = document.querySelector('#equipView .content'); if(sc && to) to.prepend(sc); }
+  const draft = typeof draftRead === 'function' && step === 1 && draftRead(), none = ME.pc === null && ME.tm === null;
+  card.style.display = meNewOpen || none || (draft && !meIsLead) ? '' : 'none';
+  if(ov) ov.style.display = 'none';   // 「이번 주 마감」 넘기기 칸도 할 일 카드와 겹쳐 내림
+  np.hidden = card.style.display !== 'none' || meIsLead;
+}
+document.getElementById('meNewPlan').addEventListener('click', () => { meNewOpen = true; meExtra(); document.getElementById('jjhPlanCard').scrollIntoView({ block:'start', behavior:'smooth' }); });
+ME_KS.forEach(k => document.getElementById('meSum_' + k).addEventListener('click', () => {
+  meOpen[k] = true; meRender(); const p = document.getElementById(ME_PAN[k]); const f = p.querySelector('button, summary, input, textarea, a'); if(f) f.focus();
+}));
+// 7일 일정 카드는 홍보대사로 확인되면 「일정」 화면 맨 위로 옮김(meExtra). 관리자 홈은 그대로
 
 // 「팀콘」 칸: 기획서 현황과 같은 목록에서 내 이름이 들어간 것만(팀장·팀원·촬영·편집·출연). 팀 명단 탭은 옛 값이 있어 쓰지 않음
 // 보기만 하고 서버에 쓰지 않는다. 줄을 누르면 원래 기획서 상세가 열리고, 수정·단계 버튼은 거기서
@@ -5902,7 +5995,7 @@ function tmRender(){
   const top = mine[0], hot = need && (rd.over || left <= 1), useDue = need && (hot || !top || top.nx.u < 3);
   // 2026-12-22 담당자 「팀장은 입력창, 팀원은 현재 팀콘 진행 상황」. 팀장 = 회차 표의 팀장이거나 진행 중인 기획서의 팀장
   const lead = !!rd || mine.some(m => m.lead && !['completed', 'uploaded'].includes(m.r.status));
-  if(!adm) document.getElementById('jjhPlanCard').style.display = lead ? 'none' : '';   // 팀장은 팀콘 칸에서 쓰니 아래 「기획서 쓰기」 카드는 숨김
+  if(!adm){ meIsLead = lead; meExtra(); }   // 기획서 쓰기 카드: 홍보대사 홈에서는 숨기고 맨 아래 한 줄로(meExtra). 팀장은 팀콘 카드에서 씀
   const row = (m, i) => { const at = TM_AT[m.r.status] ?? -1;
     return `<button type="button" class="tm-row" data-i="${i}"><span class="x"><b>${esc(m.r.title || '제목 없음')}</b><span class="n">${esc(m.nx.x)}</span>`
       + (at >= 0 ? `<span class="tm-st" aria-hidden="true">${TM_STEPS.map((t, k) => `<span class="${k < at || m.r.status === 'uploaded' ? 'done' : k === at ? 'cur' : ''}">${t}</span>`).join('')}</span><span class="me-h">지금 단계: ${TM_STEPS[at]}</span>` : '')
@@ -5932,7 +6025,12 @@ function tmRender(){
     document.getElementById('in_name').value = me; data.name = me; lsSet(LAST_NAME_KEY, me); updateCta(); scheduleAutosave(); cta.click();
     if(b.dataset.s){ const i = document.getElementById('f_series'); i.value = b.dataset.s; i.dispatchEvent(new Event('input', { bubbles:true })); if(stepValid(2)) cta.click(); }
   };
-  meSet('tm', useDue ? { u: hot ? 3 : 2, dot:1 } : top ? { u:top.nx.u, dot: top.nx.u === 3 } : { u:0 });
+  const tnx = top && top.nx.d && top.nx.n >= 0 ? { nd: top.nx.d, nt: top.nx.t + ' · ' + (top.r.title || '팀콘') } : {};
+  const tdue = rd ? (rd.over ? '마감이 지났어요' : (left === 0 ? '오늘' : left === 1 ? '내일' : mtFmt(rd.ymd)) + ' 자정까지') : '';
+  const tc = (useDue ? 1 : 0) + mine.filter(m => m.nx.u === 3).length;   // 할 일 수: 낼 기획서 + 오늘·내일·지남·반려
+  meSet('tm', Object.assign(useDue ? { u: hot ? 3 : 2, dot:1, c: tc, due: rd.over ? mtYmd(new Date(Date.now() - 864e5)) : rd.ymd, s:'팀콘 기획서 쓰기', n: tdue }
+    : top ? { u:top.nx.u, dot: top.nx.u === 3, c: tc, due: top.nx.d || (top.nx.u === 3 ? mtYmd(new Date()) : ''), f: top.r.status === 'rejected', s: top.r.title || '팀콘', n: top.nx.t + (mine.length > 1 ? ' · 팀콘 ' + mine.length + '개' : '') }
+    : { u:0, s:'팀콘', n:'진행 중인 팀콘이 없어요' }, tnx));
 }
 function meWho(again){ if(again) JJ_ME_P = null; return jjWho().then(() => { if(!JJ_ME) meSet('tm', null); else tmRender(); meRender(); }); }
 document.addEventListener('jjroster', () => { if(tmRows) tmRender(); });
@@ -6563,7 +6661,7 @@ function renderStatusDetail(key, rec){
     imgBtn.addEventListener('click', ()=>{
       const original = imgBtn.textContent;
       imgBtn.textContent = '저장 중...';
-      html2canvas(document.getElementById('statusDocCard'), {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }}).then(canvas=>{
+      loadH2C().then(() => html2canvas(document.getElementById('statusDocCard'), {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }})).then(canvas=>{
         const link = document.createElement('a');
         link.download = (editingRecord.title || '기획서') + '.png';
         link.href = canvas.toDataURL('image/png');
@@ -7283,7 +7381,7 @@ async function generateAndUploadImage(rec){
   container.innerHTML = buildDocCardHTML(rec);
   document.body.appendChild(container);
   try{
-    const canvas = await html2canvas(container.firstElementChild, {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }});
+    await loadH2C(); const canvas = await html2canvas(container.firstElementChild, {backgroundColor:'#ffffff', scale:2, onclone:d=>{ delete d.documentElement.dataset.theme; }});
     const dataUrl = canvas.toDataURL('image/png');
     const base64 = dataUrl.split(',')[1];
     await fetch(APPS_SCRIPT_URL, {
@@ -7653,7 +7751,8 @@ function attendPrefetch(){
 }
 // 앱을 열 때 시트의 기획서 상태도 촬영일 기준으로 맞춰둬요 (화면은 이미 자동 상태로 보여요)
 // 바뀐 게 있어도 저장된 목록은 지우지 않고, 뒤에서 새 목록을 받아 화면만 갱신해요 (다음에 열 때도 바로 뜨게)
-setTimeout(()=>{ try{ attendJsonpRaw({ action:'planAuto' }).then(r => { if(r && r.changed){ planMemAt = 0; planRevalidate(JSON.stringify(planMem)); } }).catch(()=>{}); }catch(e){} }, 2000);
+// 2026-12-25: 서버 warmRun(10분마다)이 맞추므로 화면을 열 때는 부르지 않음(열 때마다 시트를 고치며 잠그던 것)
+// setTimeout(()=>{ try{ attendJsonpRaw({ action:'planAuto' }).then(r => { if(r && r.changed){ planMemAt = 0; planRevalidate(JSON.stringify(planMem)); } }).catch(()=>{}); }catch(e){} }, 2000);
 // 처음 화면 묶음(2026-11-08 담당자 「가장 속도를 느리게 하는 게 뭐야」 → 「지금 해」): 서버 한 번 부르는 데 1.3~1.8초라
 // 첫 화면이 따로 부르던 8개를 GET boot 한 번으로 받는다. 각 항목은 처음 한 번만 묶음 답을 쓰고(1분 안), 그 뒤엔 예전처럼 따로 부른다.
 // 묶음이 실패하거나 그 항목이 오류면 따로 부른다(예전 서버에서도 그대로 동작)

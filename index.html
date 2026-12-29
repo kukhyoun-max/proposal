@@ -3186,7 +3186,7 @@ body:has(:is(#adminView,#meetingView,#personalView,#eventView,#absentView):not([
     <button class="reset-link" id="btnPersonalBack">← 돌아가기</button>
   </div>
   <div class="content" style="padding-top:0;">
-    <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">매주 수요일(기획서 마감 16시)마다 칸이 생겨요. 앞으로 2회차는 「예정」 칸으로 보여서 쉬는 주를 미리 휴회로 둘 수 있어요. 홍보대사가 홈에서 기획을 내면 기획서 칸이 자동으로 「제출」(수요일 16시 뒤면 「지각」)이 돼요. 안 낸 사람만 직접 누르고 저장하세요.</p>
+    <p style="font-size:12px; color:var(--ink-soft); margin:0 0 8px;">매주 수요일에 칸이 생기고, 기획서는 목요일 16시, 콘텐츠는 다음 주 화요일 자정이 마감이에요. 앞으로 2회차는 「예정」 칸으로 보여서 쉬는 주를 미리 휴회로 둘 수 있어요. 홍보대사가 홈에서 기획을 내면 기획서 칸이 자동으로 「제출」(목요일 16시 뒤면 「지각」)이 돼요. 안 낸 사람만 직접 누르고 저장하세요.</p>
     <!-- 갠콘 기획서 붙여넣기 버튼은 뺌: 홍보대사가 홈에서 직접 넣음 (2026-12-24 담당자 「붙여 넣기 기능은 이제 없잖아」). ppOpen 코드는 남겨 둠 -->
     <div id="pcMuse" hidden></div>
     <div class="mt-weeks" id="pcWeeks"></div>
@@ -5320,13 +5320,14 @@ function tpOff(ymd){ return ['2026-12-10'].includes(ymd); }
 function ovRenderDeadline(){
   const p = n => String(n).padStart(2,'0');
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  // 수요일 16시 = 개인 기획서 마감, 월요일 자정(24시) = 개인 콘텐츠 마감
+  // 목요일 16시 = 개인 기획서 마감, 다음 주 화요일 자정(24시) = 개인 콘텐츠 마감 (2026-12-29 담당자. 전에는 수·월. from = 새 요일이 처음 적용되는 날)
   // 팀콘 기획서 마감: 2주 간격 목요일 자정(2026-11-26 목요일 기준, 2026-11-23 담당자 / 11-24 「목요일 마감이 팀콘 기획서 마감」으로 이름 정정)
-  const DL = [{ dow: 3, label: '개인 기획서', hour: 16, time: '16시까지' }, { dow: 1, label: '개인 콘텐츠', hour: 24, time: '자정까지' },
+  const DL = [{ dow: 4, label: '개인 기획서', hour: 16, time: '16시까지', from: '2026-12-31' }, { dow: 2, label: '개인 콘텐츠', hour: 24, time: '자정까지', from: '2027-01-05' },
               { dow: 4, label: '팀콘 기획서', hour: 24, time: '자정까지', every: 2, anchor: '2026-11-26' }];
   const cards = DL.map(x => {
     let diff = (x.dow - today.getDay() + 7) % 7;   // 오늘이 마감일이면 0
     if(diff === 0 && now.getHours() + now.getMinutes() / 60 >= x.hour) diff = 7;   // 마감 시각이 지나면 다음 주로
+    if(x.from) while(mtYmd(new Date(today.getFullYear(), today.getMonth(), today.getDate() + diff)) < x.from) diff += 7;
     if(x.every){   // 격주: 기준일에서 2주 배수인 목요일만, 쉬는 회차는 건너뜀
       const a = new Date(x.anchor + 'T00:00:00');
       for(let i = 0; i < 26; i++){
@@ -5847,8 +5848,8 @@ const PM_ERR = { not_linked:'이 계정이 아직 이름과 연결되지 않았�
 const pmItem = () => ((pmData && pmData.items) || []).find(x => x.week === pmWeek) || null;
 const pmOpen = () => ((pmData && pmData.weeks) || []).some(x => x.week === pmWeek);
 const pmNew = x => !!(x.fb && !x.acked);
-// 기획서 마감 = 회차 수요일 16시. 지각으로 볼지는 관리자가 정하므로 지났다는 사실만 적음
-const pmPlanDue = w => Date.now() >= new Date(w + 'T16:00:00+09:00').getTime() ? mtFmt(w) + ' 16시 마감이 지났어요. 아직 보낼 수 있어요.' : mtFmt(w) + ' 16시까지 보내 주세요';
+// 기획서 마감 = pcPlanDue(회차) 16시. 지각으로 볼지는 관리자가 정하므로 지났다는 사실만 적음
+const pmPlanDue = w => { const d = pcPlanDue(w); return Date.now() >= new Date(d + 'T16:00:00+09:00').getTime() ? mtFmt(d) + ' 16시 마감이 지났어요. 아직 보낼 수 있어요.' : mtFmt(d) + ' 16시까지 보내 주세요'; };
 const pmTyping = () => Object.keys(pmDraft).length > 0;
 async function pmLoad(){
   if(!memberToken() || pmBusy || pmTyping()) return;
@@ -5931,19 +5932,20 @@ function pmRender(){
 function pmTab(){
   const d = pmData; if(d.need === 'name') return { u:1, s:'갠콘', n:'먼저 내 이름을 연결해 주세요' };
   const items = d.items || [], todo = (d.weeks || []).map(w => w.week).filter(w => !items.some(i => i.week === w)).sort();
-  const nx = todo.length ? { nd: todo[0], nt: mtFmt(todo[0]) + ' 16시 갠콘 기획' } : {};
+  const nx = todo.length ? { nd: pcPlanDue(todo[0]), nt: mtFmt(pcPlanDue(todo[0])) + ' 16시 갠콘 기획' } : {};
   const fb = items.find(pmNew);
   if(fb) return Object.assign({ u:3, dot:1, f:1, due: mtYmd(new Date(Date.now() + 864e5)), s:'갠콘 피드백이 왔어요', n: fb.title }, nx);
-  if((d.weeks || []).length && d.def && !items.some(i => i.week === d.def)) return Object.assign({ u: meDays(d.def) <= 2 ? 3 : 2, dot:1, due: d.def, s:'갠콘 기획 쓰기', n: meDays(d.def) < 0 ? mtFmt(d.def) + ' 마감이 지났어요' : (meDays(d.def) === 0 ? '오늘' : mtFmt(d.def)) + ' 16시까지' });
+  const pd = d.def ? pcPlanDue(d.def) : '';
+  if((d.weeks || []).length && d.def && !items.some(i => i.week === d.def)) return Object.assign({ u: meDays(pd) <= 2 ? 3 : 2, dot:1, due: pd, s:'갠콘 기획 쓰기', n: meDays(pd) < 0 ? mtFmt(pd) + ' 마감이 지났어요' : (meDays(pd) === 0 ? '오늘' : mtFmt(pd)) + ' 16시까지' });
   const x = items.filter(i => i.week === d.def)[0];
   return Object.assign({ u:0, s: x ? '갠콘 기획을 보냈어요' : '갠콘', n: x ? (x.fb ? '피드백도 확인했어요' : '피드백을 기다리고 있어요') : '' }, nx);
 }
-// 아직 영상이 안 들어온 회차 중 마감(월 23:59)이 안 지난 가장 이른 것
+// 아직 영상이 안 들어온 회차 중 마감(23:59)이 안 지난 가장 이른 것
 function pmVid(){
   return ((pmData && pmData.items) || []).filter(i => i.cs === 0 && i.due && meDays(i.due) >= 0).sort((a, b) => a.due.localeCompare(b.due))[0] || null;
 }
 // 영상 안내: 올릴 곳(내 갠콘 폴더, 캐시에 없으면 갠콘 최상위 폴더)과 마감. 올리면 갠콘 폴더 자동 체크가 콘텐츠 칸을 채워 사라짐
-// 갠콘 영상 카드(2026-12-25): 아직 영상이 안 들어온 회차 중 마감(월 23:59)이 가장 이른 것. 예전 서버(cs 없음)면 카드 없음
+// 갠콘 영상 카드(2026-12-25): 아직 영상이 안 들어온 회차 중 마감(23:59)이 가장 이른 것. 예전 서버(cs 없음)면 카드 없음
 function vdRender(){
   const v = pmData && !pmData.need ? pmVid() : null, el = document.getElementById('jjhVd');
   if(!v){ el.innerHTML = ''; ME.vd = null; return; }
@@ -7885,9 +7887,13 @@ function mtYmd(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+
 function mtMonday(ymd){ const d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return mtYmd(d); }
 const MT_DOW = ['일','월','화','수','목','금','토'];
 function mtFmt(ymd){ const d = new Date(ymd + 'T00:00:00'); return (d.getMonth()+1) + '/' + d.getDate() + '(' + MT_DOW[d.getDay()] + ')'; }
-// 개인콘텐츠 회차 = 기획서 마감 수요일 16시 (콘텐츠 마감은 5일 뒤 월요일 자정)
+// 개인콘텐츠 회차 = 그 주 수요일 날짜(기록을 잇는 값이라 그대로 둠). 마감은 PC_NEW_DUE 회차부터 기획서 목 16시·콘텐츠 다음 주 화 자정, 그 전 회차는 수·월 (2026-12-29 담당자)
+// 서버 PcMine.gs의 PC_NEW_DUE·pcPlanDue_·pcContentDue_와 같은 값이어야 함
+const PC_NEW_DUE = '2026-12-30';
+function pcAddDays(w, n){ const d = new Date(w + 'T00:00:00'); d.setDate(d.getDate() + n); return mtYmd(d); }
+function pcPlanDue(w){ return w >= PC_NEW_DUE ? pcAddDays(w, 1) : w; }
 function pcCycleStart(ymd){ const d = new Date(ymd + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 4) % 7)); return mtYmd(d); }
-function pcContentDue(w){ const d = new Date(w + 'T00:00:00'); d.setDate(d.getDate() + 5); return mtYmd(d); }
+function pcContentDue(w){ return pcAddDays(w, w >= PC_NEW_DUE ? 6 : 5); }
 function pcCycles(ahead){   // ahead: 앞으로 올 회차 몇 개까지 (미리 휴회 처리용, 2026-12-08)
   const out = [];
   const d = new Date(pcCycleStart(MEETING_START) + 'T00:00:00');
@@ -8077,11 +8083,11 @@ function pcRenderWeeks(){
     const pending = info && typeof info === 'object' ? info.pending : 0;
     const off = info && typeof info === 'object' && info.cancelled;
     const cls = off ? 'off' : (!n ? 'todo' : (pending ? 'part' : 'done'));
-    const label = off ? '휴회' : (w > today && !n ? '예정' : (!n ? '미입력' : (pending ? `콘텐츠 미입력 ${pending}` : '입력 완료')));
-    return `<button class="mt-week ${cls} ${w===pcWeek?'sel':''}" data-w="${esc(w)}"><b>${mtFmt(w)}</b><small>${esc(label)}</small></button>`;
+    const label = off ? '휴회' : (pcPlanDue(w) > today && !n ? '예정' : (!n ? '미입력' : (pending ? `콘텐츠 미입력 ${pending}` : '입력 완료')));
+    return `<button class="mt-week ${cls} ${w===pcWeek?'sel':''}" data-w="${esc(w)}"><b>${mtFmt(pcPlanDue(w))}</b><small>${esc(label)}</small></button>`;
   }).join('');
   el.querySelectorAll('.mt-week').forEach(b => b.addEventListener('click', ()=>{ pcWeek = b.dataset.w; pcLoad(); }));
-  document.getElementById('pcCycle').textContent = pcWeek ? `기획서 ${mtFmt(pcWeek)} 16시 마감\n콘텐츠 ${mtFmt(pcContentDue(pcWeek))} 자정 마감` : '';
+  document.getElementById('pcCycle').textContent = pcWeek ? `기획서 ${mtFmt(pcPlanDue(pcWeek))} 16시 마감\n콘텐츠 ${mtFmt(pcContentDue(pcWeek))} 자정 마감` : '';
 }
 
 // 이름을 누르면 그 회차 갠콘 기획이 펼쳐짐 (2026-11-06). 못 읽어도 제출 체크 화면은 그대로
@@ -8289,7 +8295,7 @@ function ppParse(text, today){
   });
   if(due){
     out.week = pcCycleStart(due.ymd);
-    if(due.real !== '월') out.warns.push('콘텐츠 제출일이 월요일이 아니에요. 회차가 맞는지 확인해 주세요.');
+    if(due.ymd !== pcContentDue(out.week)) out.warns.push(`콘텐츠 제출일이 회차 마감 ${mtFmt(pcContentDue(out.week))}과 달라요. 회차가 맞는지 확인해 주세요.`);
   } else if(plan){
     out.week = pcCycleStart(plan.ymd);
     out.warns.push('콘텐츠 제출일을 못 찾아 기획서 제출일로 회차를 잡았어요. 확인해 주세요.');
@@ -8352,7 +8358,7 @@ function ppRender(){
   if(noLink) warns.push(`링크가 없는 줄이 ${noLink}개 있어요. 그대로 저장돼요.`);
   if(s.unread.length) warns.push('읽지 못한 줄: ' + s.unread.join(' / '));
   document.getElementById('ppStep2').innerHTML =
-    `<label class="pp-week">회차(기획서 마감 수요일) <input type="date" id="ppWeek" value="${esc(s.week)}"></label>` +
+    `<label class="pp-week">회차(그 주 수요일 날짜) <input type="date" id="ppWeek" value="${esc(s.week)}"></label>` +
     warns.map(w => `<p class="pp-warn">${esc(w)}</p>`).join('') +
     s.entries.map((e, i) => {
       const who = e.name ? `<b>${esc(e.name)}</b>` : `<select data-i="${i}" aria-label="${esc(e.short)} 이름 고르기"><option value="">${esc(e.short)}?</option>${s.names.map(n => `<option>${esc(n)}</option>`).join('')}</select>`;

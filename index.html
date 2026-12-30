@@ -2686,6 +2686,48 @@ body:has(#panel1.active):not(:has(#formView[style*="none"])) .admin-topbar{backg
 .ts-nav svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .ts-nav button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:-4px; border-radius:12px}
 </style>
+<style id="wsStyle">/* 홈 설문 (2026-12-30): 알림 창 + 한 화면에 질문 하나. 색은 tossHome의 --ts-*만 써서 어두운 화면도 따라감 */
+#panel1 .ws-card{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+#panel1 .ws-card .t{flex:1 1 180px; min-width:0}
+#panel1 .ws-card b{display:block; font-size:18px; font-weight:700; letter-spacing:-.4px; color:var(--ts-ink)}
+#panel1 .ws-card small{display:block; margin-top:3px; font-size:14px; line-height:1.5; color:var(--ts-sub)}
+.ws-btn{min-height:48px; padding:0 18px; border:0; border-radius:14px; background:var(--ts-blue); color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
+.ws-btn.alt{background:var(--ts-blue-l); color:var(--ts-blue-t)}
+.ws-btn:disabled{opacity:.5; cursor:default}
+.ws-btn:focus-visible, .ws-x:focus-visible, .ws-pick button:focus-visible{outline:2px solid var(--ts-blue-t); outline-offset:2px}
+dialog.ws{border:0; padding:0; color:var(--ts-ink); background:var(--ts-card); font:inherit; letter-spacing:-.2px}
+dialog.ws::backdrop{background:rgba(0,0,0,.5)}
+dialog.ws h2{margin:0; font-size:24px; font-weight:700; line-height:1.36; letter-spacing:-.8px; text-wrap:balance; word-break:keep-all}
+dialog.ws h2:focus{outline:0}
+dialog.ws p{margin:8px 0 0; font-size:15px; line-height:1.6; color:var(--ts-sub); word-break:keep-all}
+#wsAsk{width:min(400px, calc(100vw - 32px)); border-radius:24px; padding:28px 22px 20px}
+#wsAsk img{display:block; width:64px; height:64px; margin:0 0 14px}
+#wsAsk .ws-act{display:flex; gap:8px; margin-top:22px}
+#wsAsk .ws-act .ws-btn{flex:1}
+#wsForm{width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none}
+#wsForm form{display:flex; flex-direction:column; min-height:100%; max-width:520px; margin:0 auto; box-sizing:border-box; padding:calc(12px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom))}
+.ws-top{display:flex; align-items:center; justify-content:space-between; min-height:44px; color:var(--ts-faint); font-size:14px; font-weight:600}
+.ws-x{border:0; background:none; min-width:44px; min-height:44px; padding:0 4px; font:inherit; font-size:15px; font-weight:600; color:var(--ts-sub); cursor:pointer}
+.ws-bar{height:4px; border-radius:4px; background:var(--ts-track); margin:4px 0 28px; overflow:hidden}
+.ws-bar i{display:block; height:100%; border-radius:4px; background:var(--ts-blue)}
+.ws-f{margin-top:20px}
+.ws-f label, .ws-f .lb{display:block; margin-bottom:7px; font-size:14px; font-weight:600; color:var(--ts-sub)}
+.ws-f input, .ws-f textarea{display:block; width:100%; box-sizing:border-box; border:1.5px solid transparent; border-radius:14px; background:var(--ts-fill); color:var(--ts-ink); padding:14px 15px; font:inherit; font-size:16px; line-height:1.5}
+.ws-f textarea{min-height:112px; resize:vertical}
+.ws-f input:focus, .ws-f textarea:focus{outline:0; border-color:var(--ts-blue-t); background:var(--ts-card)}
+.ws-f [aria-invalid="true"]{border-color:var(--ts-red)}
+.ws-f input::placeholder, .ws-f textarea::placeholder{color:var(--ts-faint)}
+.ws-fill{display:flex; align-items:center; gap:8px; font-size:17px; font-weight:700; white-space:nowrap}
+.ws-pick{display:flex; gap:8px}
+.ws-pick.col{flex-direction:column}
+.ws-pick.col button{flex:none; text-align:left; padding:12px 16px; word-break:keep-all}
+.ws-pick button{flex:1 1 auto; padding:8px 6px; word-break:keep-all; min-height:52px; border:1.5px solid transparent; border-radius:14px; background:var(--ts-fill); color:var(--ts-sub); font:inherit; font-size:16px; font-weight:600; cursor:pointer}
+.ws-pick button[aria-pressed="true"]{border-color:var(--ts-blue-t); background:var(--ts-blue-l); color:var(--ts-blue-t); font-weight:700}
+dialog.ws .ws-err{color:var(--ts-red); font-weight:600; min-height:1.6em}
+.ws-foot{display:flex; gap:8px; margin-top:auto; padding-top:20px}
+.ws-foot .ws-btn{min-height:54px; font-size:17px}
+.ws-foot .ws-btn:last-child{flex:1}
+</style>
 <style id="tossAdmin">/* 관리자 화면 토스식 (2026-12-25 담당자 「관리자 메뉴도 디자인 바꿔야」 → 개인콘텐츠 시안 → 「응」 나머지 탭도).
    범위: 기획서 관리·회의·개인콘텐츠·행사·불참 5개 탭. 홈의 --ts-* 색·22px 칸·파란 주 버튼을 쓰고, 배치·정보 양은 그대로.
    선택자 :is(#adminView,…)는 id 우선순위라 앞의 흑백·어두운 화면 규칙보다 앞섬 */
@@ -2835,6 +2877,7 @@ body:has(:is(#adminView,#meetingView,#personalView,#eventView,#absentView):not([
     <div class="step-panel" id="panel1">
       <div id="jjhHome">
         <section class="ld-banner" id="jjhLead" aria-live="polite" style="display:none"></section>
+        <section class="jjh-card ws-card" id="jjhWs" aria-label="설문" style="display:none"></section>
         <section class="jjh-card sv-card" id="jjhSv" aria-label="행사 지원 조사" style="display:none"></section>
         <section class="jjh-card sv-card" id="jjhMe" aria-label="내 콘텐츠" style="display:none">
           <!-- 2026-12-25 담당자 「메인에 그때 시기에 맞는 게 뜨게」: 개인·팀콘 탭 대신 할 일 카드를 급한 순서로, 맨 위 카드만 펼침 -->
@@ -6571,6 +6614,127 @@ async function svSave(id){
 }
 setTimeout(() => svHomeLoad(), svFocusId() ? 200 : 3200);
 document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && !Object.values(svPick).some(p => Object.keys(p).length)) svHomeLoad(); });
+
+// ───── 홈 설문 (2026-12-30 담당자 「JJ 스튜디오에 들어가면 설문 알림이 뜨고, 바로 설문에 응답할 수 있게」, 서버 Survey.gs wsList·wsSave) ─────
+// 아직 답 안 한 홍보대사에게 창을 열 때마다 한 번 알림. 「나중에」를 눌러도 홈 맨 위 카드는 남는다. 질문·마감은 서버가 보낸다
+// 쓰던 답은 이 기기에만(계정마다 따로) 두고, 보내면 지운다. 관리자는 미리보기만(서버에 안 보냄)
+let wsData = null, wsIt = null, wsAns = {}, wsAt = 0, wsBusy = false, wsPre = false;
+const WS_ERR = { empty:'빈칸을 채워 주세요.', link:'https:// 로 시작하는 링크를 넣어 주세요.', closed:'응답을 받는 기간이 지났어요.', not_linked:'이 계정이 아직 이름과 연결되지 않았어요.', not_current:'현재 홍보대사 명단에 없는 이름이에요. 담당자에게 말해 주세요.', busy:'서버가 바빠요. 잠시 뒤 다시 눌러 주세요.' };
+const wsKey = id => 'jjWs_' + id + '_' + jjSha256(memberTkEmail(memberToken()).toLowerCase()).slice(0, 12);
+function wsDraft(id, v){
+  try{ const k = wsKey(id); if(v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  return null;
+}
+async function wsLoad(){
+  if(!memberToken() || wsBusy || document.querySelector('dialog.ws[open]')) return;
+  let r = null; try{ r = await attendJsonpCall({ action:'wsList' }); }catch(e){}
+  if(!r || !r.ok || !Array.isArray(r.items)) return; // 예전 서버면 아무것도 안 띄움
+  wsData = r; wsCard();
+  const it = r.items.find(x => x.open && !x.mine && !x.need);
+  if(it && !r.admin) wsNotify(it);
+}
+function wsCard(){
+  const el = document.getElementById('jjhWs'), its = (wsData && wsData.items) || [], it = its.find(x => !x.mine) || its[0];
+  if(!it){ el.style.display = 'none'; return; }
+  el.style.display = '';
+  const due = esc(it.untilLabel) + ' ' + esc(it.until.slice(11)) + '까지';
+  if(wsData.admin){
+    el.innerHTML = `<div class="t"><b>설문 · ${esc(it.title)}</b><small>${esc(it.answered)}/${esc(it.total)}명 답함 · ${it.open ? due : '마감됨'}</small>${it.missing.length ? `<small>아직: ${it.missing.map(esc).join(', ')}</small>` : ''}</div>`
+      + `<button type="button" class="ws-btn alt" id="wsGo">미리보기</button>${safeUrl(it.sheet) ? `<a class="ws-btn" href="${esc(it.sheet)}" target="_blank" rel="noopener">답 보기</a>` : ''}`;
+    document.getElementById('wsGo').onclick = () => wsNotify(it, true);
+    return;
+  }
+  const draft = !it.mine && wsDraft(it.id);
+  el.innerHTML = `<div class="t"><b>${it.mine ? '설문에 답했어요' : esc(it.title)}</b><small>${it.need ? '이름을 연결하면 답할 수 있어요' : it.mine ? due + ' 고칠 수 있어요' : `질문 ${it.steps.length}개 · ${due}`}</small></div>`
+    + (it.need ? '' : `<button type="button" class="ws-btn${it.mine ? ' alt' : ''}" id="wsGo">${it.mine ? '답 고치기' : draft ? '이어서 답하기' : '답하기'}</button>`);
+  const b = document.getElementById('wsGo'); if(b) b.onclick = () => wsStart(it);
+}
+function wsDlg(id, label){
+  let d = document.getElementById(id);
+  if(!d){ d = document.createElement('dialog'); d.id = id; d.className = 'ws'; d.setAttribute('aria-label', label); document.body.appendChild(d); }
+  return d;
+}
+function wsNotify(it, force){
+  const seen = 'jjWsSeen_' + it.id, a = document.activeElement;
+  if(!force){
+    try{ if(sessionStorage.getItem(seen)) return; }catch(e){}
+    // 글을 쓰는 중이거나 홈이 아니면 끼어들지 않음(카드는 남아 있음)
+    if((a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || pmTyping() || svPageOn()) return;
+    if(document.getElementById('formView').style.display === 'none' || !document.getElementById('panel1').classList.contains('active')) return;
+    try{ sessionStorage.setItem(seen, '1'); }catch(e){}
+  }
+  const d = wsDlg('wsAsk', '설문 알림');
+  d.innerHTML = `<img src="i3d/speech_balloon.webp" alt=""><h2>${esc(it.title)}</h2><p>${esc(it.intro)}</p><p>질문 ${it.steps.length}개 · ${esc(it.untilLabel)} ${esc(it.until.slice(11))}까지</p>
+    <div class="ws-act"><button type="button" class="ws-btn alt" id="wsLater">나중에</button><button type="button" class="ws-btn" id="wsNow" autofocus>${!force && wsDraft(it.id) ? '이어서 답하기' : '지금 답하기'}</button></div>`;
+  document.getElementById('wsLater').onclick = () => d.close();
+  document.getElementById('wsNow').onclick = () => { d.close(); wsStart(it, force); };
+  d.showModal();
+}
+function wsStart(it, pre){
+  wsIt = it; wsPre = !!pre;
+  const dr = wsPre ? null : wsDraft(it.id);
+  wsAns = Object.assign({}, it.mine || {}, dr ? dr.a : {}); wsAt = dr ? Math.min(Number(dr.at) || 0, it.steps.length - 1) : 0;
+  const d = wsDlg('wsForm', '설문');
+  d.oncancel = e => { if(wsBusy) e.preventDefault(); };
+  d.onclose = () => wsCard();
+  wsDraw(); if(!d.open) d.showModal(); wsFocus();
+}
+const wsFocus = () => { const h = document.getElementById('wsH'); if(h) h.focus(); document.getElementById('wsForm').scrollTop = 0; };
+function wsKeep(){ if(!wsPre) wsDraft(wsIt.id, { a: wsAns, at: wsAt }); }
+function wsDraw(){
+  const d = document.getElementById('wsForm'), n = wsIt.steps.length, s = wsIt.steps[wsAt], last = wsAt === n - 1;
+  const max = { url:500, text:200, area:1000 };
+  const field = f => {
+    const id = 'ws_' + f.k, v = wsAns[f.k] || '', at = `id="${id}" data-k="${esc(f.k)}" maxlength="${max[f.type] || 200}" aria-describedby="wsErr"${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}`;
+    if(f.type === 'pick' || f.type === 'multi') return `<div class="ws-f"><span class="lb" id="${id}_l">${esc(f.l)}</span><div class="ws-pick${f.opts.length > 3 || f.opts.some(o => o.length > 7) ? ' col' : ''}" role="group" aria-labelledby="${id}_l">${f.opts.map(o => `<button type="button" data-p="${esc(f.k)}" data-v="${esc(o)}" aria-pressed="${f.type === 'multi' ? v.split(', ').includes(o) : v === o}">${esc(o)}</button>`).join('')}</div></div>`;
+    const inp = f.type === 'area' ? `<textarea ${at}>${esc(v)}</textarea>` : `<input ${at} type="${f.type === 'url' ? 'url' : 'text'}"${f.type === 'url' && !f.ph ? ' placeholder="https://"' : ''} autocomplete="off" value="${esc(v)}">`;
+    return `<div class="ws-f"><label for="${id}">${esc(f.l)}</label>${f.pre || f.post ? `<div class="ws-fill"><span>${esc(f.pre)}</span>${inp}<span>${esc(f.post)}</span></div>` : inp}</div>`;
+  };
+  d.innerHTML = `<form novalidate><div class="ws-top"><span>${wsPre ? '관리자 미리보기 · ' : ''}${wsAt + 1} / ${n}</span><button type="button" class="ws-x" id="wsClose">닫기</button></div>
+    <div class="ws-bar"><i style="width:${(wsAt + 1) / n * 100}%"></i></div>
+    <h2 id="wsH" tabindex="-1">${esc(s.t)}</h2>${s.s ? `<p>${esc(s.s)}</p>` : ''}${s.f.map(field).join('')}
+    <p class="ws-err" id="wsErr" role="alert"></p>
+    <div class="ws-foot">${wsAt ? '<button type="button" class="ws-btn alt" id="wsPrev">이전</button>' : ''}${s.skip ? '<button type="button" class="ws-btn alt" id="wsSkip">건너뛰기</button>' : ''}<button type="submit" class="ws-btn" id="wsNext">${last ? '보내기' : '다음'}</button></div></form>`;
+  const go = to => { wsAt = to; wsKeep(); wsDraw(); wsFocus(); };
+  d.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { wsAns[i.dataset.k] = i.value; i.removeAttribute('aria-invalid'); wsKeep(); });
+  d.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const f = s.f.find(x => x.k === b.dataset.p);
+    if(f.type === 'multi'){ // 여러 개: 누를 때마다 켜고 끔, 보기 순서대로 저장
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      wsAns[f.k] = [...d.querySelectorAll(`[data-p="${f.k}"][aria-pressed="true"]`)].map(x => x.dataset.v).join(', '); wsKeep(); wsBad(''); return;
+    }
+    wsAns[b.dataset.p] = b.dataset.v; wsKeep(); d.querySelectorAll(`[data-p="${b.dataset.p}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); wsBad(''); if(s.f.length === 1 && !last){ const at = wsAt; setTimeout(() => { if(wsAt === at && d.open && b.isConnected) go(at + 1); }, 180); } });
+  document.getElementById('wsClose').onclick = () => { if(!wsBusy) d.close(); };
+  const pv = document.getElementById('wsPrev'); if(pv) pv.onclick = () => go(wsAt - 1);
+  const sk = document.getElementById('wsSkip'); if(sk) sk.onclick = () => { s.f.forEach(f => { wsAns[f.k] = ''; }); go(wsAt + 1); };
+  d.querySelector('form').onsubmit = e => {
+    e.preventDefault(); if(wsBusy) return;
+    for(const f of s.f){
+      const v = String(wsAns[f.k] || '').trim();
+      if(!v && !f.opt && !wsPre) return wsBad(f.opts ? '하나 이상 골라 주세요.' : WS_ERR.empty, f.k);
+      if(v && f.type === 'url' && !/https?:\/\/\S+/.test(v)) return wsBad(WS_ERR.link, f.k);
+    }
+    if(last) wsSend(); else go(wsAt + 1);
+  };
+}
+function wsBad(t, k){
+  document.getElementById('wsErr').textContent = t;
+  const i = k && (document.getElementById('ws_' + k) || document.querySelector(`#wsForm [data-p="${k}"]`)); if(i){ if(i.dataset.k) i.setAttribute('aria-invalid', 'true'); i.focus(); }
+}
+async function wsSend(){
+  const d = document.getElementById('wsForm');
+  if(wsPre){ d.close(); showToast('미리보기라 저장하지 않았어요'); return; }
+  const b = document.getElementById('wsNext'); wsBusy = true;
+  d.querySelectorAll('button, input, textarea').forEach(x => { x.disabled = true; }); b.textContent = '보내는 중…';
+  let r = null; try{ r = await mcPost({ action:'wsSave', id: wsIt.id, answers: wsAns }); }catch(e){}
+  wsBusy = false;
+  if(r && r.ok){ wsIt.mine = Object.assign({}, wsAns); wsDraft(wsIt.id, null); d.close(); showToast('답을 보냈어요. 고마워요!'); return; }
+  if(memberCheckReply(r)){ d.close(); return; } // 로그인 만료 안내가 이 창에 가리지 않게. 쓴 답은 기기에 남아 있음
+  const at = r && r.field ? wsIt.steps.findIndex(s => s.f.some(f => f.k === r.field)) : -1;
+  if(at >= 0) wsAt = at;
+  wsDraw(); wsBad(!r ? '서버에 연결하지 못했어요. 쓴 답은 그대로 있으니 다시 눌러 주세요.' : WS_ERR[r.error] || '보내지 못했어요. 쓴 답은 그대로 있으니 다시 눌러 주세요.', r && r.field);
+}
+setTimeout(() => wsLoad(), 1200);
 
 // 관리자 회의 화면: 「출석 받기 시작」·「출석 끝」, 받는 중이면 30초마다 자동 출석 명단을 새로 읽음
 let mcAdminSt = null;
